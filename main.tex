@@ -1,0 +1,55 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage{graphicx} % Απαραίτητο για εικόνες και PDF
+\usepackage{float}    % Για να "κάθεται" η εικόνα εκεί που θέλεις
+\usepackage{listings}
+\usepackage{alphabeta}
+% --- Classic Language & Font Setup (for pdfLaTeX) ---
+\usepackage[utf8]{inputenc}
+\usepackage[main=greek, english]{babel}
+\usepackage{alphabeta} % Επιτρέπει να γράφεις ελληνικά κατευθείαν στον κώδικα
+
+% --- Page Layout ---
+\usepackage[margin=2cm]{geometry}
+\usepackage{setspace}
+
+% --- Custom commands for the header ---
+\newcommand{\univName}{\textbf{ΠΑΝΕΠΙΣΤΗΜΙΟ ΑΘΗΝΩΝ}}
+\newcommand{\deptName}{\textbf{Τμήμα Πληροφορικής και Τηλεπικοινωνιών}}
+\newcommand{\courseCode}{\textbf{Κ29: Σχεδίαση και Χρήση Βάσεων Δεδομένων (Περιττοί) -- Εαρινό '26}}
+\newcommand{\assignmentTitle}{\textbf{Προγραμματιστική Άσκηση 1}}
+
+\begin{document}
+
+\begin{center}
+    \setstretch{1.2}
+    {\large \MakeUppercase{\univName} \\
+    {\large \deptName} \\
+    {\large \courseCode} \\
+    \vspace{1 cm}
+    {\Large \assignmentTitle}}
+\end{center}
+
+\vspace{0.05cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\section*{\textbf{Εισαγωγή}}
+Στην εκφώνηση της εργασίας μας περιγράφεται μία αεροπορική εταιρεία με ειδίκευση στις μεταφορές μέσω υδροπλάνων. Η εταιρεία με όνομα \textbf{Κ29-Ύδρο} έχει βάση σε 3 λιμένες: 
+\begin{itemize}
+    \item Λαύριο
+    \item Θεσσαλονίκη
+    \item Πάτρα
+\end{itemize}
+Μέσω αυτών, εξυπηρετεί περιοχές στο Κεντρικό και Νότιο Αιγαίο, Βόρειο Αιγαίο και Ιώνιο Πέλαγος αντίστοιχα.
+\\
+\\
+Η εταιρεία κατέχει τρείς τύπους υδροπλάνων:
+\begin{itemize}
+    \item \textlatin{3 Twin Otter DHC9 (TOD)}
+    \item \textlatin{6 Sessna 209 Turbo (SET)}
+    \item \textlatin{5 Piper J-5 (PIP)}
+\end{itemize}
+\vspace{0.1cm}
+\section*{Βάση Δεδομένων}
+Αρχικά, κατασκευάστηκαν οι οντότητες που αντιπροσωπεύουν τα αεροπλάνα, τους τύπους τους, τις πτήσεις και τους λιμένες.
+\end{document}
