@@ -6,7 +6,7 @@
 \usepackage{alphabeta}
 % --- Classic Language & Font Setup (for pdfLaTeX) ---
 \usepackage[utf8]{inputenc}
-\usepackage[main=greek, english]{babel}
+\usepackage[greek, english]{babel}
 \usepackage{alphabeta} % Επιτρέπει να γράφεις ελληνικά κατευθείαν στον κώδικα
 
 % --- Page Layout ---
@@ -20,36 +20,72 @@
 \newcommand{\assignmentTitle}{\textbf{Προγραμματιστική Άσκηση 1}}
 
 \begin{document}
-
-\begin{center}
-    \setstretch{1.2}
-    {\large \MakeUppercase{\univName} \\
-    {\large \deptName} \\
-    {\large \courseCode} \\
-    \vspace{1 cm}
-    {\Large \assignmentTitle}}
-\end{center}
-
-\vspace{0.05cm}
-\noindent\rule{\textwidth}{0.4pt}
-
-\section*{\textbf{Εισαγωγή}}
-Στην εκφώνηση της εργασίας μας περιγράφεται μία αεροπορική εταιρεία με ειδίκευση στις μεταφορές μέσω υδροπλάνων. Η εταιρεία με όνομα \textbf{Κ29-Ύδρο} έχει βάση σε 3 λιμένες: 
-\begin{itemize}
-    \item Λαύριο
-    \item Θεσσαλονίκη
-    \item Πάτρα
-\end{itemize}
-Μέσω αυτών, εξυπηρετεί περιοχές στο Κεντρικό και Νότιο Αιγαίο, Βόρειο Αιγαίο και Ιώνιο Πέλαγος αντίστοιχα.
-\\
-\\
-Η εταιρεία κατέχει τρείς τύπους υδροπλάνων:
-\begin{itemize}
-    \item \textlatin{3 Twin Otter DHC9 (TOD)}
-    \item \textlatin{6 Sessna 209 Turbo (SET)}
-    \item \textlatin{5 Piper J-5 (PIP)}
-\end{itemize}
-\vspace{0.1cm}
-\section*{Βάση Δεδομένων}
-Αρχικά, κατασκευάστηκαν οι οντότητες που αντιπροσωπεύουν τα αεροπλάνα, τους τύπους τους, τις πτήσεις και τους λιμένες.
+	
+	\begin{center}
+		\setstretch{1.2}
+		{\large \MakeUppercase{\univName} \\
+			{\large \deptName} \\
+			{\large \courseCode} \\
+			\vspace{1 cm}
+			{\Large \assignmentTitle}}
+	\end{center}
+	
+	\vspace{0.05cm}
+	\noindent\rule{\textwidth}{0.4pt}
+	
+	\section*{\textbf{Εισαγωγή}}
+	Στην εκφώνηση της εργασίας μας περιγράφεται μία αεροπορική εταιρεία με ειδίκευση στις μεταφορές μέσω υδροπλάνων. Η εταιρεία με όνομα \textbf{Κ29-Ύδρο} έχει βάση σε 3 λιμένες: 
+	\begin{itemize}
+		\item Λαύριο
+		\item Θεσσαλονίκη
+		\item Πάτρα
+	\end{itemize}
+	Μέσω αυτών, εξυπηρετεί περιοχές στο Κεντρικό και Νότιο Αιγαίο, Βόρειο Αιγαίο και Ιώνιο Πέλαγος αντίστοιχα.
+	\\
+	\\
+	Η εταιρεία κατέχει τρείς τύπους υδροπλάνων:
+	\begin{itemize}
+		\item 3 Twin Otter DHC9 (TOD)
+		\item 6 Sessna 209 Turbo (SET)
+		\item 5 Piper J-5 (PIP)
+	\end{itemize}
+	
+	\vspace{0.1cm}
+	
+	\section*{Βάση Δεδομένων}
+	
+	Αρχικά, κατασκευάστηκαν οι οντότητες: \textbf{Aircrafts}, \textbf{Aircraft\_Type}, \textbf{Flight} και \textbf{Airport}.
+	\subsection*{Σχέσεις}
+	\begin{itemize}
+		\item Η οντότητα \textbf{Aircraft\_Type} που περιέχει τα βασικά χαρακτηριστικά κάθε αεροπλάνου συνδέεται με σχέση \textbf{1:Ν} με την οντότητα \textbf{Aircrafts} που αναπαριστά το κάθε ξεχωριστό αεροπλάνο στο στόλο της εταιρείας.
+		
+		\item Η οντότητα \textbf{Aircrafts} συνδέεται με σχέση \textbf{1:Ν} με την οντότητα \textbf{Flight} που περιέχει τα βασικά χαρακτηριστικά κάθε πτήσης.
+		
+		\item Η οντότητα \textbf{Airport} που αποτελεί έναν πιθανό προορισμό μια πτήσης συνδέεται με σχέση \textbf{1:Ν} δύο φορές με την οντότητα \textbf{Flight}, για να φανεί ότι μία πτήση χρειάζεται δύο αεροδρόμια, αναχώρησης και άφιξης.
+	\end{itemize}
+	
+	\newpage
+	\noindent
+	Στη συνέχεια κατασκευάστηκαν οι οντότητες: \textbf{Employee}, \textbf{Pilot}, \textbf{Escort}, \textbf{Technician}, \textbf{IT\_Staff} και \textbf{Family\_Member}
+	
+	\subsection*{Σχέσεις}
+	\begin{itemize}
+		\item Η οντότητα \textbf{Employee} που περιέχει τα βασικά χαρακτηριστικά κάθε εργαζομένου συνδέεται με σχέση \textbf{1:1 Identifying} με κάθε μία από τις οντότητες: \textbf{Pilot}, \textbf{Escort}, \textbf{Technician}, \textbf{IT\_Staff}. Έτσι δηλώνεται μία σχέση ιεραρχίας μεταξύ της αφηρημένης οντότητας \textbf{Employee} και της ειδίκευσής του.
+		
+		\item Η οντότητα \textbf{Pilot} συνδέεται με σχέση \textbf{Ν:Μ} με την οντότητα \textbf{Aircraft\_Type} δείχνοντας ότι οι πιλότοι μπορούν να πετάξουν πολλούς τύπους αεροπλάνων.
+		
+		\item Η οντότητα \textbf{Pilot} συνδέεται με σχέση \textbf{Ν:Μ} με την οντότητα \textbf{Aircraft\_Type}.
+		
+		\item Η οντότητα \textbf{Pilot} συνδέεται με σχέση \textbf{Ν:Μ} με την οντότητα \textbf{Aircraft\_Type}.
+		
+		\item Η οντότητα \textbf{Pilot} συνδέεται με σχέση \textbf{Ν:Μ} με την οντότητα \textbf{Aircraft\_Type}.
+	\end{itemize}
+	
+	
+	
+	
+	
+	
+	
+	
 \end{document}
