@@ -72,15 +72,26 @@
 	\begin{itemize}
 		\item Η οντότητα \textbf{Employee} που περιέχει τα βασικά χαρακτηριστικά κάθε εργαζομένου συνδέεται με σχέση \textbf{1:1 Identifying} με κάθε μία από τις οντότητες: \textbf{Pilot}, \textbf{Escort}, \textbf{Technician}, \textbf{IT\_Staff}. Έτσι δηλώνεται μία σχέση ιεραρχίας μεταξύ της αφηρημένης οντότητας \textbf{Employee} και της ειδίκευσής του.
 		
+		\item Η οντότητα \textbf{Employee} συνδέεται με σχέση \textbf{1:N} με την οντότητα \textbf{Family\_Members} η οποία περιγράφει τα βασικά χαρακτηριστικά του κάθε μέλους της οικογένειας του εργαζομένου.
+		
 		\item Η οντότητα \textbf{Pilot} συνδέεται με σχέση \textbf{Ν:Μ} με την οντότητα \textbf{Aircraft\_Type} δείχνοντας ότι οι πιλότοι μπορούν να πετάξουν πολλούς τύπους αεροπλάνων.
 		
-		\item Η οντότητα \textbf{Pilot} συνδέεται με σχέση \textbf{Ν:Μ} με την οντότητα \textbf{Aircraft\_Type}.
-		
-		\item Η οντότητα \textbf{Pilot} συνδέεται με σχέση \textbf{Ν:Μ} με την οντότητα \textbf{Aircraft\_Type}.
-		
-		\item Η οντότητα \textbf{Pilot} συνδέεται με σχέση \textbf{Ν:Μ} με την οντότητα \textbf{Aircraft\_Type}.
+		\item Η οντότητα \textbf{Technician} συνδέεται με σχέση \textbf{Ν:Μ} με την οντότητα \textbf{Aircraft\_Type} δείχνοντας ότι οι τεχνικοί έχουν την δυνατότητα να επισκευάσουν διάφορους τύπους αεροπλάνων αναλόγως τις πιστοποιήσεις που έχουν.
 	\end{itemize}
 	
+	\noindent
+	Τέλος κατασκευάστηκαν οι ακόλουθες οντότητες: \textbf{Bookings}, \textbf{Customers}, \textbf{Club}, \textbf{Reviews}, \textbf{Transactions}.
+	
+	\subsection*{Σχέσεις}
+	\begin{itemize}
+		\item Η οντότητα \textbf{Customers} που περιέχει τα βασικά χαρακτηριστικά κάθε πελάτη καθώς και στο Club στο οποίο ανήκει συνδέεται με σχέση \textbf{1:N} με τις οντότητες \textbf{Bookings} και \textbf{Reviews} οι οποίες περιέχουν τα βασικά χαρακτηριστικά των εισιτηρίων και τις αξιολογήσεις των πελατών αντίστοιχα.
+		
+		\item Η οντότητα \textbf{Club} η οποία περιγράφει τον στόχο του κάθε πελάτη και την έκπτωση των εισιτηρίων του συνδέεται με σχέση \textbf{1:N} με την οντότητα \textbf{Customers}.
+		
+		\item Η οντότητα \textbf{Transactions} η οποία περιγράφει τις πληροφορίες της κάθε συναλλαγής συνδέεται με σχέση \textbf{1:1} με την οντότητα \textbf{Bookings}.
+		
+		\item Η οντότητα \textbf{Flight} συνδέεται με σχέση \textbf{1:N} με την οντότητα \textbf{Bookings}.
+	\end{itemize}
 	
 	
 	
