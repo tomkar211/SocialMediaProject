@@ -86,7 +86,7 @@ GROUP BY o.order_no, o.order_date
 HAVING (od.order_price * od.order_qty) = (SELECT MAX(total)
 										  FROM (SELECT SUM(order_price * order_qty) AS total
 												FROM ORDER_DETAILS
-												GROUP BY order_no) AS TEMP
+												GROUP BY order_no) AS TEMP0
                                           );
                                           
 --Ερώτηση 12
@@ -109,7 +109,7 @@ GROUP BY prod_origin
 HAVING SUM(list_price * qty_on_hand) = (SELECT MAX(total)
 										  FROM (SELECT SUM(list_price * qty_on_hand) AS total
 												FROM PRODUCTS
-												GROUP BY prod_origin) AS TEMP
+												GROUP BY prod_origin) AS TEMP0
                                           );
 --Ερώτηση 15
 SELECT DISTINCT p.prod_code, p.description
@@ -127,6 +127,26 @@ SELECT *
 FROM CUSTOMERS
 WHERE cust_no NOT IN (SELECT cust_no
 					  FROM ORDERS);
+
 --Ερώτηση 18
+SELECT DISTINCT p.prod_code, p.description
+FROM PRODUCTS p, ORDERS o, ORDER_DETAILS od
+WHERE ((p.prod_code = od.prod_code AND od.order_no = o.order_no) 
+		AND (o.order_date >= '01-04-2024' AND o.order_date <= '30-04-2024'))
+UNION
+SELECT p.prod_code, p.description
+FROM PRODUCTS p, ORDERS o, ORDER_DETAILS od
+WHERE ((p.prod_code = od.prod_code AND od.order_no = o.order_no) 
+		AND (o.order_date >= '01-05-2025' AND o.order_date <= '31-05-2025'))
+GROUP BY p.prod_code, p.description
+HAVING (COUNT(p.prod_code) >= 2);
+
 --Ερώτηση 19
+SELECT p.description, c.cust_name
+FROM PRODUCTS p, CUSTOMERS c, ORDERS o, ORDER_DETAILS od
+WHERE (o.cust_no = c.cust_no AND o.order_no = od.order_no AND od.prod_code = p.prod_code) AND c.town = 'Ξάνθη';
+
 --Ερώτηση 20
+SELECT MAX(curr_balance - cr_limit)
+FROM CUSTOMERS
+WHERE curr_balance > cr_limit;
