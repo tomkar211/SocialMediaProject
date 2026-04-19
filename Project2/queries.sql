@@ -58,3 +58,54 @@ SELECT p.prod_code,
 	 FROM ORDER_DETAILS od2 
 	 WHERE od2.prod_code = p.prod_code) as max_value
 FROM PRODUCTS p;
+
+--Ερώτηση 8
+SELECT o.order_date
+FROM ORDERS o, ORDER_DETAILS od
+WHERE (od.order_no = o.order_no) AND (o.order_date >= '01-06-2025' AND o.order_date <= '30-06-2025')
+GROUP BY o.order_date
+HAVING SUM(od.order_price * od.order_qty) > 35000;
+
+--Ερώτηση 9
+SELECT p.prod_code, p.prod_origin, COUNT(DISTINCT o.cust_no) AS num_of_cust
+FROM ORDER_DETAILS od, ORDERS o, PRODUCTS p
+WHERE (od.order_no = o.order_no) AND (od.prod_code = p.prod_code) AND (o.order_date >= '01-01-2024' AND o.order_date <= '31-01-2024')
+GROUP BY p.prod_code, p.prod_origin;
+
+--Ερώτηση 10
+SELECT prod_code, description
+FROM PRODUCTS
+WHERE list_price = (SELECT MAX(list_price)
+					FROM PRODUCTS);
+                    
+--Ερώτηση 11
+SELECT o.order_date
+FROM ORDERS o, ORDER_DETAILS od
+WHERE (o.order_no = od.order_no)
+GROUP BY o.order_no, o.order_date
+HAVING (od.order_price * od.order_qty) = (SELECT MAX(total)
+										  FROM (SELECT SUM(order_price * order_qty) AS total
+												FROM ORDER_DETAILS
+												GROUP BY order_no)
+                                          );
+                                          
+--Ερώτηση 12
+SELECT cust_name
+FROM CUSTOMERS
+EXCEPT
+SELECT c.cust_name
+FROM CUSTOMERS c, ORDERS o
+WHERE (o.cust_no = c.cust_no) AND (o.order_date >= '01-02-2025' AND o.order_date <= '28-02-2025');
+
+--Ερώτηση 13
+SELECT DISTINCT c.cust_name
+FROM CUSTOMERS c, ORDERS o
+WHERE (o.cust_no = c.cust_no) AND (o.order_date = '12-08-2025');
+
+--Ερώτηση 14
+--Ερώτηση 15
+--Ερώτηση 16
+--Ερώτηση 17
+--Ερώτηση 18
+--Ερώτηση 19
+--Ερώτηση 20
