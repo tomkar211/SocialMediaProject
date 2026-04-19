@@ -86,7 +86,7 @@ GROUP BY o.order_no, o.order_date
 HAVING (od.order_price * od.order_qty) = (SELECT MAX(total)
 										  FROM (SELECT SUM(order_price * order_qty) AS total
 												FROM ORDER_DETAILS
-												GROUP BY order_no)
+												GROUP BY order_no) AS TEMP
                                           );
                                           
 --Ερώτηση 12
@@ -103,9 +103,30 @@ FROM CUSTOMERS c, ORDERS o
 WHERE (o.cust_no = c.cust_no) AND (o.order_date = '12-08-2025');
 
 --Ερώτηση 14
+SELECT prod_origin
+FROM PRODUCTS
+GROUP BY prod_origin
+HAVING SUM(list_price * qty_on_hand) = (SELECT MAX(total)
+										  FROM (SELECT SUM(list_price * qty_on_hand) AS total
+												FROM PRODUCTS
+												GROUP BY prod_origin) AS TEMP
+                                          );
 --Ερώτηση 15
+SELECT DISTINCT p.prod_code, p.description
+FROM PRODUCTS p, ORDER_DETAILS od
+WHERE (p.prod_code = od.prod_code) AND (p.list_price > od.order_price);
+
 --Ερώτηση 16
+SELECT *
+FROM ORDERS
+WHERE cust_no NOT IN (SELECT cust_no
+					  FROM CUSTOMERS);
+
 --Ερώτηση 17
+SELECT *
+FROM CUSTOMERS
+WHERE cust_no NOT IN (SELECT cust_no
+					  FROM ORDERS);
 --Ερώτηση 18
 --Ερώτηση 19
 --Ερώτηση 20
