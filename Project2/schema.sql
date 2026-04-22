@@ -1,3 +1,4 @@
+
 DROP TABLE IF EXISTS ORDER_DETAILS;
 DROP TABLE IF EXISTS ORDERS;
 DROP TABLE IF EXISTS PRODUCTS;
@@ -5,13 +6,13 @@ DROP TABLE IF EXISTS CUSTOMERS;
 
 CREATE TABLE CUSTOMERS (
 	cust_no INTEGER,
-	cust_name VARCHAR(50),
-	street VARCHAR(50),
+	cust_name VARCHAR(100),
+	street VARCHAR(100),
 	"number" INTEGER,
-	town VARCHAR(30),
-	postcode INTEGER,
-	cr_limit DECIMAL(10,2),
-	curr_balance DECIMAL(10,2),
+	town VARCHAR(100),
+	postcode INTEGER CHECK (postcode >= 0 AND postcode <= 99999),
+	cr_limit DECIMAL(10,2) CHECK (cr_limit >= 0),
+	curr_balance DECIMAL(10,2) CHECK (curr_balance >= 0),
 	PRIMARY KEY(cust_no)
 	);
 
@@ -20,7 +21,7 @@ CREATE TABLE PRODUCTS (
 	description TEXT,
 	prod_origin CHAR(2),
 	list_price DECIMAL(10,2),
-	qty_on_hand DECIMAL(10,2),
+	qty_on_hand DECIMAL(10,2) CHECK (qty_on_hand >= 0),
 	reorder_level DECIMAL(10,2),
 	reorder_qty DECIMAL(10,2),
 	PRIMARY KEY(prod_code)
