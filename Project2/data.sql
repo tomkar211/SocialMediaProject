@@ -1,4 +1,5 @@
 
+
 --Εισαγωγή στον πίνακα customers.
 
 INSERT INTO CUSTOMERS (cust_no, cust_name, street, "number", town, postcode, cr_limit, curr_balance)

@@ -126,21 +126,23 @@ WHERE p.prod_code = od.prod_code
 	AND order_price < list_price; 
 
 
---Ερώτηση 16
+--Ερώτηση 16 
 SELECT *
 FROM ORDERS
 WHERE cust_no NOT IN (SELECT cust_no
 					  FROM CUSTOMERS);
 
 
---Ερώτηση 17
+--Ερώτηση 17 
 SELECT *
 FROM CUSTOMERS
 WHERE cust_no NOT IN (SELECT cust_no
-					  FROM ORDERS);
+					  FROM ORDERS 
+					  WHERE cust_no IS NOT NULL );
 
 
 --Ερώτηση 18
+SET Datestyle = 'DMY';
 SELECT DISTINCT p.prod_code, p.description
 FROM PRODUCTS p, ORDERS o, ORDER_DETAILS od
 WHERE ((p.prod_code = od.prod_code AND od.order_no = o.order_no) 
