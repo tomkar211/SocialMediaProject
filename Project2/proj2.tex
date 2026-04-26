@@ -1,0 +1,89 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage{graphicx} % Απαραίτητο για εικόνες και PDF
+\usepackage{float}    % Για να "κάθεται" η εικόνα εκεί που θέλεις
+\usepackage{listings}
+\usepackage{alphabeta}
+\usepackage{xcolor}
+% --- Classic Language & Font Setup (for pdfLaTeX) ---
+\usepackage[utf8]{inputenc}
+\usepackage[greek, english]{babel}
+\usepackage{alphabeta} % Επιτρέπει να γράφεις ελληνικά κατευθείαν στον κώδικα
+
+% --- Page Layout ---
+\usepackage[margin=2cm]{geometry}
+\usepackage{setspace}
+
+% --- Custom commands for the header ---
+\newcommand{\univName}{\textbf{ΠΑΝΕΠΙΣΤΗΜΙΟ ΑΘΗΝΩΝ}}
+\newcommand{\deptName}{\textbf{Τμήμα Πληροφορικής και Τηλεπικοινωνιών}}
+\newcommand{\courseCode}{\textbf{Κ29: Σχεδίαση και Χρήση Βάσεων Δεδομένων (Περιττοί) -- Εαρινό '26}}
+\newcommand{\assignmentTitle}{\textbf{Προγραμματιστική Άσκηση 2}}
+\newcommand{\studt}{\textbf{Θωμάς Καρέτσος/sdi2400077}}
+\newcommand{\studc}{\textbf{Χρήστος Φωτείνης/sdi2400211}}
+
+\begin{document}
+	
+	\begin{center}
+		\setstretch{1.2}
+		{\large \MakeUppercase{\univName} \\
+			{\large \deptName} \\
+			{\large \courseCode} \\
+			\vspace{0.3 cm}
+			{\large \studt} \textbf{\&} {\large \studc} \\
+			
+			\vspace{1 cm}
+			{\Large \assignmentTitle}}
+		
+	\end{center}
+	
+	\vspace{0.05cm}
+	\noindent\rule{\textwidth}{0.4pt}
+	\section*{Εισαγωγή}
+	Στην εργασία αυτή ασχολούμαστε με την δημιουργία των οντοτήτων μέσω της γλώσσας SQL, την εισαγωγή δεδομένων καθώς και την επιλογή κάποιων δεδομένων από τις οντότητες με βάση κάποιων κριτηρίων.
+	
+	\vspace{0.05cm}
+	\noindent\rule{\textwidth}{0.4pt}
+	\section*{Schema}
+	Η δημιουργία των οντοτήτων ήταν μια απλή και ξεκάθαρη διαδικασία και δεν υπήρξαν προβλήματα ως προς την δημιουργία τους. 
+	Το μόνο αξιοσημείωτο που πρέπει να αναφερθεί είναι ότι:
+	
+	\begin{enumerate}
+		\item 	Στην οντότητα \textbf{ORDERS} θέσαμε ως \textbf{FOREIGN KEY} το \textbf{cust\_no} διότι η οντότητα \textbf{CUSTOMERS} συνδέεται με την \textbf{ORDERS} με σχέση \textbf{1:Ν}.
+		\item 	Στην οντότητα \textbf{ORDER\_DETAIL} θέσαμε ως \textbf{FOREIGN KEY} το \textbf{order\_no} και το \textbf{prod\_code} διότι η οντότητα \textbf{ORDERS} συνδέεται με την \textbf{ORDER\_DETAIL} με σχέση \textbf{1:1}.
+	\end{enumerate}
+	
+	\vspace{0.05cm}
+	\noindent\rule{\textwidth}{0.4pt}
+	\section*{Data}
+	Για την εισαγωγή των δεδομένων χρησιμοποιήσαμε την εντολή \textbf{COPY} \{Entity\} \textbf{FROM} \{path\} για κάθε οντότητα προκειμένου να εισάγουμε τα δεδομένα από τα αρχεία .csv. Επίσης κάναμε εισαγωγή χεράτα κάποια δεδομένα για να μπορέσουν όλα τα queries να επιστρέφουν κάτι. Ωστόσο να σημειωθεί ότι το \{path\} πρέπει να γραφτεί ολογράφως και για την χρήση του αρχείου θα πρέπει να αλλάξει στο αντίστοιχο \{path\} του υπολογιστή.
+	
+	\vspace{0.05cm}
+	\noindent\rule{\textwidth}{0.4pt}
+	\section*{Queries}
+	Ακολουθεί μια περιγραφή των queries που γράφτηκαν:
+	\begin{enumerate}
+		\item Χρήση της εντολής \textbf{ORDER BY} η οποία ταξινομεί κατά φθίνουσα σειρά τις οφειλές των πελατών.
+		\item Για να βρεθούν οι κωδικοί των προϊόντων θα πρέπει το \textbf{qty\_on\_hand $<$ reorder\_level}.
+		\item
+		\item
+		\item
+		\item
+		\item
+		\item
+		\item
+		\item
+		\item
+		\item
+		\item
+		\item
+		\item
+		\item
+		\item
+		\item
+		\item
+		\item
+	\end{enumerate}
+
+
+\end{document}
