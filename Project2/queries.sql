@@ -1,4 +1,5 @@
 
+
 -- Ερώτηση 1
 SELECT cust_name
 FROM CUSTOMERS
@@ -129,8 +130,8 @@ WHERE p.prod_code = od.prod_code
 --Ερώτηση 16 
 SELECT *
 FROM ORDERS
-WHERE cust_no NOT IN (SELECT cust_no
-					  FROM CUSTOMERS);
+WHERE cust_no IS NULL;
+
 
 
 --Ερώτηση 17 
