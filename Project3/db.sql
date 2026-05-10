@@ -9,7 +9,7 @@ DROP TABLE IF EXISTS USERS CASCADE;
 
 
 CREATE TABLE USERS(
-  "user-id" INTEGER,
+  "user-id" SERIAL,
   "first_name" VARCHAR(50) NOT NULL,
   last_name VARCHAR(50) NOT NULL,
   email VARCHAR(120) UNIQUE NOT NULL,
@@ -21,21 +21,21 @@ CREATE TABLE USERS(
 );
 
 CREATE TABLE ALBUMS(
-  "album-id" INTEGER,
+  "album-id" SERIAL,
   "name" VARCHAR(20) NOT NULL,
   "date" DATE NOT NULL,
   "user-id" INTEGER,
   PRIMARY KEY("album-id"),
-  FOREIGN KEY("user-id") REFERENCES USERS("user-id")
+  FOREIGN KEY("user-id") REFERENCES USERS("user-id") ON DELETE CASCADE
 );
 
 CREATE TABLE PHOTOS(
-  "photo-id" INTEGER,
+  "photo-id" SERIAL,
   caption TEXT,
   "data" BYTEA NOT NULL,
   "album-id" INTEGER NOT NULL,
   PRIMARY KEY("photo-id"),
-  FOREIGN KEY ("album-id") REFERENCES ALBUMS("album-id")
+  FOREIGN KEY ("album-id") REFERENCES ALBUMS("album-id") ON DELETE CASCADE
 );
 
 CREATE TABLE TAGS(
@@ -44,7 +44,7 @@ CREATE TABLE TAGS(
 );
 
 CREATE TABLE "COMMENTS"(
-  "comment-id" INTEGER,
+  "comment-id" SERIAL,
   "text" TEXT NOT NULL,
   "post-date" DATE NOT NULL,
   "user-id" INTEGER,
@@ -69,11 +69,11 @@ CREATE TABLE FRIENDS (
 );
 
 CREATE TABLE LIKES (
-	"user-id" INTEGER NOT NULL,
-	"photo-id" INTEGER NOT NULL,
+	"user-id" INTEGER NOT NULL ,
+	"photo-id" INTEGER NOT NULL ,
 	PRIMARY	KEY ("user-id", "photo-id"),
-	FOREIGN KEY ("user-id") REFERENCES USERS ("user-id"),
-	FOREIGN KEY ("photo-id") REFERENCES PHOTOS ("photo-id")
+	FOREIGN KEY ("user-id") REFERENCES USERS ("user-id") ON DELETE CASCADE,
+	FOREIGN KEY ("photo-id") REFERENCES PHOTOS ("photo-id") ON DELETE CASCADE
 );
 
 
@@ -83,7 +83,7 @@ CREATE TABLE LIKES (
 CREATE OR REPLACE FUNCTION check_self_comment() RETURNS TRIGGER AS $$
 BEGIN
 
-	IF EXISTS (
+	IF EXISTS (	
 		SELECT 1 
 		FROM PHOTOS p, ALBUMS a
 		WHERE p."album-id" = a."album-id"
@@ -98,3 +98,6 @@ $$ LANGUAGE plpgsql;
 CREATE TRIGGER check_self_comment_trigger
 BEFORE INSERT ON "COMMENTS"
 FOR EACH ROW EXECUTE FUNCTION check_self_comment();
+	
+	
+	
