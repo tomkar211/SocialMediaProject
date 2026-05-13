@@ -1,59 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register | k29photo</title>
-    <style>
-        body { font-family: sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        .register-container { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 350px; }
-        h2 { text-align: center; color: #333; margin-bottom: 1.5rem; }
-        label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: #666; }
-        input, select { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
-        button { width: 100%; padding: 10px; background-color: #007bff; border: none; border-radius: 4px; color: white; font-size: 1rem; cursor: pointer; }
-        button:hover { background-color: #0056b3; }
-        .footer-link { text-align: center; margin-top: 1rem; font-size: 0.8rem; }
-        .footer-link a { color: #007bff; text-decoration: none; }
-    </style>
-</head>
-<body>
+<body align="center">
 
-<div class="register-container">
-    <h2>Create Account</h2>
-    <form action="/register" method="POST">
-        
-        <label>First Name</label>
-        <input type="text" name="first_name" required>
+<form action="/register" method="POST">
 
-        <label>Last Name</label>
-        <input type="text" name="last_name" required>
+  <h1>Create Account</h1>
+  <p>Create your K29Photo account.</p>
 
-        <label>Email</label>
-        <input type="email" name="email" required>
+  <label for="first_name">First Name</label><br>
+  <input type="text" name="first_name" id="first_name" placeholder="Enter First Name" required><br><br>
 
-        <label>Date of Birth</label>
-        <input type="date" name="dob">
+  <label for="last_name">Last Name</label><br>
+  <input type="text" name="last_name" id="last_name" placeholder="Enter Last Name" required><br><br>
 
-        <label>Town</label>
-        <input type="text" name="town">
+  <label for="email">Email</label><br>
+  <input type="email" name="email" id="email" placeholder="Enter Email" required><br><br>
 
-        <label>Gender</label>
-        <select name="gender">
-            <option value="MALE">Male</option>
-            <option value="FEMALE">Female</option>
-            <option value="OTHER">Other</option>
-        </select>
+  <label for="date-of-birth">Date of Birth</label><br>
+  <input type="date" name="date-of-birth" id="date-of-birth"><br><br>
 
-        <label>Password</label>
-        <input type="password" name="password" required>
+  <label for="gender">Gender</label><br>
+  <select name="gender" id="gender" required>
+    <option value="" disabled selected>Select Gender</option>
+    <option value="MALE">MALE</option>
+    <option value="FEMALE">FEMALE</option>
+    <option value="OTHER">OTHER</option>
+  </select><br><br>
 
-        <button type="submit">Register</button>
-    </form>
+  <label for="town">Town of Origin</label><br>
+  <input type="text" name="town" id="town" placeholder="Enter Your Town" required><br><br>
 
-    <div class="footer-link">
-        Already have an account? <a href="/login">Login here</a>
-    </div>
-</div>
+  <label for="password">Password</label><br>
+  <input type="password" name="password" id="password" placeholder="Enter Your Password" required><br><br>
+
+  <button type="submit">Register Account</button>
+
+</form>
 
 </body>
-</html>

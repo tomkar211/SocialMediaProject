@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Users</title>
+</head>
+<body>
+
+    <h2>Search for Users</h2>
+
+    <form method="POST">
+        <input name="fsrch" placeholder="Type a name...">
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+
+    <h3>Results:</h3>
+    <ul>
+        {% for user in users %}
+
+            <li>{{ user[0] }} {{ user[1] }}</li>
+        {% else %}
+            {% if request.method == 'POST' %}
+                <li>Sorry, no match found.</li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+    <a href="/">Go to Homepage</a>
+</body>
+</html>
