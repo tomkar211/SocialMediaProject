@@ -27,7 +27,8 @@ conn = psycopg2.connect (
 def home():
     return render_template('home.html')
 
-@myapp.route('/register', methods=['GET', 'POST'])
+
+@myapp.route('/register', methods=['GET', 'POST']) # Εγγραφή Χρηστών
 def register():
 
     if request.method == 'POST':  # Στοιχεία που απαιρούνται για την εγγραφή του χρήστη. 
@@ -63,7 +64,7 @@ def register():
             return redirect(url_for('welcome'))
         
         except:
-            conn.rollback() 
+            conn.rollback()
             if cursor:
                 cursor.close()
             return f"Error: There seems to be an account with this email already in use :("
@@ -85,9 +86,9 @@ def search():
         if search : 
             cursor = conn.cursor()
             search_query = """
-                        SELECT "user-id", first_name, last_name
+                        SELECT first_name, last_name, "user-id"
                         FROM USERS
-                        WHERE first_name LIKE %s OR last_name LIKE %s  
+                        WHERE first_name LIKE %s OR last_name LIKE %s 
             """
             string = f"%{search}%"
 
@@ -97,6 +98,108 @@ def search():
     return render_template('search.html', users=users)
 
 
+@myapp.route('/login', methods=['GET', 'POST']) # Σελίδα Login Χρηστών
+def login():
+
+    if request.method == 'POST':
+
+        session.clear()
+
+        email_in = request.form.get('email')
+        password_in = request.form.get('password')
+        cursor = conn.cursor()
+
+        query = """
+                SELECT "user-id" 
+                FROM USERS
+                WHERE email = %s
+                    AND password = %s
+                """
+        cursor.execute(query,(email_in, password_in))
+        user = cursor.fetchone()
+
+        if user:
+            session['user_id'] = user[0] 
+            return redirect(url_for('profile'))
+        else:
+            return "Invalid email or password. <a href='/login'>Try again</a>"
+    
+    return render_template('login.html')
+
+@myapp.route('/profile') # Το Dashboard του χρήστη. Η βασική σελίδα του Κ29Photo
+def profile():
+
+    if 'user_id' not in session:
+        return render_template('login.html')
+    
+    user_id = session['user_id']
+    cursor = conn.cursor()
+
+    query = """
+            SELECT first_name 
+            FROM USERS
+            WHERE "user-id" = %s 
+            """
+    cursor.execute(query, (user_id,))
+    res = cursor.fetchone() 
+    cursor.close()
+
+    if res:
+        user_name = res[0]
+    
+        return render_template('profile.html', name=user_name)
+    
+    return "User not found."
+
+
+@myapp.route('/add-friend/<int:friend_id>')
+def add_friend(friend_id):
+        if 'user_id' not in session:
+            return redirect(url_for('login'))
+        
+        my_id = session['user_id']
+        cursor = conn.cursor()
+
+        try:
+            query = 'INSERT INTO FRIENDS ("user-id1", "user-id2") VALUES (%s, %s)'
+            cursor.execute(query, (my_id, friend_id))
+            conn.commit()
+        except Exception as e:
+            conn.rollback()
+            print(f"Error adding friend: {e}")
+            return "You are already friends with this person! <a href='/profile'>Back</a>"
+
+        cursor.close()
+        return redirect(url_for('profile'))
+
+@myapp.route('/friends')
+def friends():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    
+    user_id = session['user_id']
+    cursor = conn.cursor()
+
+    try:
+        query = """
+                SELECT first_name, last_name
+                FROM USERS
+                WHERE "user-id" IN (SELECT "user-id2"
+                                FROM FRIENDS
+                                WHERE "user-id1" = %s
+                )
+                """
+        cursor.execute(query, (user_id,))
+        friend_results = cursor.fetchall() 
+        cursor.close()
+        return render_template('friends.html', friends=friend_results)
+    except:
+        return "Uh Oh something went wrong :("
+    
+@myapp.route('/logout')
+def logout():
+    session.clear()
+    return redirect(url_for('home'))
 
 if __name__ == '__main__':
     myapp.run(debug=True)
