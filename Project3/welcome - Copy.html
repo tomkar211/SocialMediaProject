@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="container">
+        <h1>Welcome, {{ name }}!</h1>
+        
+        <p>Your K29Photo account has been created successfully.</p>
+        
+        <hr>
+        
+        <p>What would you like to do first?</p>
+        
+        <div class="btn-group">
+            <a href="/">Go to Homepage</a> | 
+            <a href="/profile">Go to Profile</a>
+        </div>
+    </div>
+{% endblock %}

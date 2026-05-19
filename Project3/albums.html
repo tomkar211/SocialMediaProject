@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>All Albums</h2>
+
+    {%if albums%}
+        <ul>
+            {% for album in albums %}
+            <li class = "album-list">
+                <a href = "{{url_for('photos', album_id = album[0])}}">
+                    <strong>{{album[1]}} </strong>
+                </a>
+                <div class="album-date">{{ album[2] }}</div>
+                
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No albums to show yet.</p>
+    {% endif %}       
+
+{% endblock %}

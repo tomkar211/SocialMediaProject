@@ -25,6 +25,7 @@ conn = psycopg2.connect (
 
 @myapp.route('/') 
 def home():
+    conn.rollback()
     return render_template('home.html')
 
 
@@ -200,6 +201,55 @@ def friends():
 def logout():
     session.clear()
     return redirect(url_for('home'))
+
+@myapp.route('/album/<int:album_id>')
+def photos(album_id):
+    cursor = conn.cursor()
+    query = """
+            SELECT caption, data
+            FROM PHOTOS
+            WHERE "album-id" = %s
+            """
+    cursor.execute(query,(album_id,))
+    photo_binary = cursor.fetchall()
+    photos_b64 = []
+    for photo in photo_binary :
+        b64_img = base64.b64encode(photo[1]).decode('utf-8')
+        photos_b64.append((photo[0], b64_img))
+    
+    cursor.close()
+    return render_template('photos.html', photos=photos_b64)
+
+@myapp.route('/albums')
+def albums():
+
+    cursor = conn.cursor()
+
+    query = """
+            SELECT "album-id", "name", "date"
+            FROM ALBUMS 
+            """
+    cursor.execute(query)
+    albums_fetched = cursor.fetchall()
+    cursor.close()
+    return render_template('albums.html', albums = albums_fetched)
+
+
+@myapp.route('/leaderboard')
+def leaderboard():
+
+    cursor = conn.cursor()
+
+    query = """
+            SELECT "first_name", "last_name", activity
+            FROM USERS
+            ORDER BY activity DESC
+            LIMIT 10;
+            """
+    cursor.execute(query)
+    leaderboard_users = cursor.fetchall()
+    cursor.close()
+    return render_template('leaderboard.html', users = leaderboard_users)
 
 if __name__ == '__main__':
     myapp.run(debug=True)

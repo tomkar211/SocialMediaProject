@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="nav">
+        <a href="/upload">Upload Photo</a>
+        <a href="/create-album">Create Album</a>
+        <a href="/search">Find Friends</a>
+        <a href="/friends">Your Friends</a>
+        <a href="/albums">Browse Albums</a>
+        <a href="/leaderboard" class="btn btn-primary">See Leaderboard</a>
+        <a href="/logout" style="color: #666;">Logout</a>
+    </div>
+
+    <h1 class="welcome-msg">Welcome back, {{ name }}!</h1>
+    
+    <p>This is your K29Photo dashboard. From here you can manage your albums and see your photos.</p>
+
+    <hr>
+
+    <h3>Your Activity</h3>
+    <div style="background: #eee; padding: 20px; border-radius: 5px; color: #777;">
+        <p>No recent activity to show yet. Start by creating an album!</p>
+    </div>
+</div>
+{% endblock %}

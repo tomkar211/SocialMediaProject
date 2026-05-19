@@ -1,16 +1,6 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My Friends | K29Photo</title>
-    <style>
-        body { font-family: sans-serif; padding: 20px; background: #f9f9f9; }
-        .friend-card { background: white; padding: 15px; margin-bottom: 10px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); width: 300px; }
-        h2 { color: #333; }
-        .back-link { display: inline-block; margin-top: 20px; color: #0063dc; text-decoration: none; }
-    </style>
-</head>
-<body>
+{% extends "base.html" %}
 
+{% block content %}
     <h2>My Friends</h2>
 
     {% if friends %}
@@ -28,6 +18,4 @@
 
     <hr>
     <a href="/profile" class="back-link">← Back to Dashboard</a>
-
-</body>
-</html>
+{% endblock %}

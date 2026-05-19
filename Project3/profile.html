@@ -1,38 +1,26 @@
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Dashboard | K29Photo</title>
-    <style>
-        body { font-family: sans-serif; background: #f4f4f9; padding: 2rem; }
-        .dashboard { background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        .nav { margin-bottom: 2rem; border-bottom: 1px solid #ddd; padding-bottom: 1rem; }
-        .nav a { margin-right: 15px; text-decoration: none; color: #0063dc; font-weight: bold; }
-        .welcome-msg { color: #333; font-size: 1.5rem; }
-    </style>
-</head>
-<body>
-
-    <div class="dashboard">
-        <div class="nav">
-            <a href="/profile">My Dashboard</a>
-            <a href="/upload">Upload Photo</a>
-            <a href="/create-album">Create Album</a>
-            <a href="/search">Find Friends</a>
-            <a href="/friends">Your Friends</a>
-            <a href="/logout" style="color: #666;">Logout</a>
-        </div>
-
-        <h1 class="welcome-msg">Welcome back, {{ name }}!</h1>
-        
-        <p>This is your K29Photo dashboard. From here you can manage your albums and see your photos.</p>
-
-        <hr>
-
-        <h3>Your Activity</h3>
-        <div style="background: #eee; padding: 20px; border-radius: 5px; color: #777;">
-        </div>
+{% block content %}
+<div class="dashboard">
+    <div class="nav">
+        <a href="/upload">Upload Photo</a>
+        <a href="/create-album">Create Album</a>
+        <a href="/search">Find Friends</a>
+        <a href="/friends">Your Friends</a>
+        <a href="/albums">Browse Albums</a>
+        <a href="/leaderboard" class="btn btn-primary">See Leaderboard</a>
+        <a href="/logout" style="color: #666;">Logout</a>
     </div>
 
-</body>
-</html>
+    <h1 class="welcome-msg">Welcome back, {{ name }}!</h1>
+    
+    <p>This is your K29Photo dashboard. From here you can manage your albums and see your photos.</p>
+
+    <hr>
+
+    <h3>Your Activity</h3>
+    <div style="background: #eee; padding: 20px; border-radius: 5px; color: #777;">
+        <p>No recent activity to show yet. Start by creating an album!</p>
+    </div>
+</div>
+{% endblock %}
