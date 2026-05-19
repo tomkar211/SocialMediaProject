@@ -33,3 +33,26 @@ nav {
     object-fit: cover;
     border-radius: 4px;
 }
+
+.link-button {
+  display: inline-block; 
+  text-decoration: none; 
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: sans-serif;
+  background-color: #bcbcbc;
+  color: #ffffff;            
+  border-radius: 50px;       
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(113, 113, 113, 0.2);
+}
+
+.link-button:hover {
+  background-color: #27ae60;
+}
+
+.link-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(46, 204, 113, 0.2);
+}
