@@ -1,7 +1,10 @@
-{% extends "base.html" %}
-
-{% block content %}
-
+<!DOCTYPE html>
+<html>
+<head>
+    <title>K29Photo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
 <form action="/register" method="POST">
 
   <h1>Create Account</h1>
@@ -36,5 +39,5 @@
   <button type="submit">Register Account</button>
 
 </form>
-
-{%endblock%}
+</body>
+</html>

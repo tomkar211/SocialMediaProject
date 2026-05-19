@@ -2,14 +2,23 @@
 
 {% block content %}
     <h1>Upload a Photo</h1>
-        <form action="{{ url_for('upload_photo', album_id=album_id) }}" method="POST" enctype="multipart/form-data">
-            <label for="photo">Choose a photo</label>
-            <p>
-                <input type = "file" id="upload" name="photo" accept=".png, .jpg, .jpeg, image/png, image/jpeg">
-
-                <label for="caption">Caption</label><br>
-                <input type="text" name="caption" id="caption" placeholder="Caption your photo:"><br><br>
-        </p>
-        <button type="submit">Upload</button>
+    <p>Show us your best shot! Upload a photo to share with the world.</p>
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <label for="title-album">Choose Album:</label>
+        <select name="album-id">
+            <option value="" disabled selected>--Select Album--</option>
+            {% if albums %}
+                {% for album in albums %}
+                    <option value="{{ album[0] }}">{{ album[1] }}</option>
+                {% endfor %}
+            {% endif %}
+        </select><br>
+        <label for="title-photos">Choose Photo:</label>
+        <input type="file" name="photo" accept=".png, .jpg, .jpeg, image/png, image/jpeg"><br>
+        <label for="title-caption">Caption:</label>
+        <br>
+        <input type="text" name="caption" style="width: 400px; padding-bottom: 150px;" placeholder="Type here...">
+        <br>
+        <button type="submit">Submit</button>
     </form>
 {% endblock %}

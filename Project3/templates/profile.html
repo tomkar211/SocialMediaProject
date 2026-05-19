@@ -1,16 +1,19 @@
-{% extends "base.html" %}
-
-{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>K29Photo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
 <div class="dashboard">
     <div class="nav">
             <a href="/upload" class="link-button">Upload Photo</a>
-            <a href="/create-album" class="link-button">Create Album</a>
+            <a href="/create_album" class="link-button">Create Album</a>
             <a href="/search" class="link-button">Find Friends</a>
             <a href="/friends" class="link-button">Your Friends</a>
             <a href="/albums" class="link-button">Browse Albums</a>
             <a href="/leaderboard" class="link-button">See Leaderboard</a>
-            <a href="/test" class="link-button">test</a>
-            <a href="/logout" class="link-button">Logout</a>
+            <a href="/logout" class="logout">Logout</a>
     </div>
 
     <h1 class="welcome-msg">Welcome back, {{ name }}!</h1>
@@ -24,4 +27,5 @@
         <p>No recent activity to show yet. Start by creating an album!</p>
     </div>
 </div>
-{% endblock %}
+</body>
+</html>

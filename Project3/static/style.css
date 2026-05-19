@@ -13,6 +13,9 @@ nav {
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
+.a-link{
+    color: #0000ff;
+}
 .photo-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -49,10 +52,33 @@ nav {
 }
 
 .link-button:hover {
-  background-color: #27ae60;
+  background-color: #35a6d6;
 }
 
 .link-button:active {
   transform: translateY(0);
-  box-shadow: 0 2px 4px rgba(46, 204, 113, 0.2);
+  box-shadow: 0 2px 4px rgba(46, 172, 204, 0.2);
+}
+
+.logout {
+  display: inline-block; 
+  text-decoration: none; 
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: sans-serif;
+  background-color: #bcbcbc;
+  color: #ffffff;            
+  border-radius: 50px;       
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(113, 113, 113, 0.2);
+}
+
+.logout:hover {
+  background-color: #ff0000;
+}
+
+.logout:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(204, 46, 46, 0.2);
 }

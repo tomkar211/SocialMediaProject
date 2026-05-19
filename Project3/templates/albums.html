@@ -7,7 +7,7 @@
         <ul>
             {% for album in albums %}
             <li class = "album-list">
-                <a href = "{{url_for('photos', album_id = album[0])}}">
+                <a href = "{{url_for('photos', album_id = album[0])}}" class="a-link">
                     <strong>{{album[1]}} </strong>
                 </a>
                 <div class="album-date">{{ album[2] }}</div>

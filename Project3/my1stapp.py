@@ -233,7 +233,6 @@ def albums():
     cursor.close()
     return render_template('albums.html', albums = albums_fetched)
 
-
 @myapp.route('/leaderboard')
 def leaderboard():
 
@@ -250,42 +249,51 @@ def leaderboard():
     cursor.close()
     return render_template('leaderboard.html', users = leaderboard_users)
 
-@myapp.route('/my_albums', methods=['GET'])
-def my_albums():
+@myapp.route('/upload', methods=['GET', 'POST'])
+def upload():
     if 'user_id' not in session:
         return redirect(url_for('login'))
-    cursor = conn.cursor()
+    
+    user_id = session['user_id']
 
-    album_q = """
-            SELECT "album-id", "name", "date"
-            FROM ALBUMS 
-            WHERE "user-id" = %s
-            """
-    cursor.execute(album_q,(session['user_id'],))
-    albums_fetched = cursor.fetchall()
-    cursor.close()
-    return render_template('my_albums.html', albums = albums_fetched)
-
-@myapp.route('/my_albums/<int:album_id>', methods=['GET', 'POST'])
-def upload(album_id):
     if request.method == 'POST':
-        image = request.files.get('photo')
-        caption = request.form.get('caption')
-        if image:
-            binary = image.read()
-            cursor = conn.cursor()
-            query = """
-                    INSERT INTO PHOTOS (caption, "data", "album-id")
-                    VALUES (%s, %s, %s)
-                    """
-            try: 
-                cursor.execute(query,(caption, binary, album_id))
-                conn.commit()
-            except:
-                conn.rollback()
-                return "Something went wrong :("
-            finally:
-                cursor.close()
-    return render_template('upload.html')
+        cursor = conn.cursor()
+        album_id = request.form.get("album-id")
+        photo = request.files.get("photo")
+        caption = request.form.get("caption")
+        file_binary_data = psycopg2.Binary(photo.read()) if photo else None
+        query = 'INSERT INTO PHOTOS (caption, data, "album-id") VALUES(%s, %s, %s)'
+        cursor.execute(query, (caption, file_binary_data, album_id))
+        conn.commit()
+        cursor.close()
+        return render_template('success_up.html')
+
+    cursor = conn.cursor()
+    query = """SELECT "album-id", name
+               FROM ALBUMS
+               WHERE "user-id" = %s
+               """
+    cursor.execute(query, (user_id,))
+    user_albums = cursor.fetchall()
+    cursor.close()
+    return render_template('upload.html', albums = user_albums)
+
+@myapp.route('/create_album', methods=['GET', 'POST'])
+def create_album():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    
+    user_id = session['user_id']
+    if request.method == 'POST':
+        name = request.form.get('album_name')
+        date = request.form.get('album_date')
+        cursor = conn.cursor()
+        query = """INSERT INTO ALBUMS (name,date,"user-id")
+                   VALUES (%s,%s,%s)"""
+        cursor.execute(query, (name,date,user_id))
+        conn.commit()
+        cursor.close()
+        return render_template('success_album.html')
+    return render_template('create_album.html')
 if __name__ == '__main__':
     myapp.run(debug=True)

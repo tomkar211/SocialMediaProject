@@ -1,9 +1,10 @@
-{% extends "base.html" %}
-
-{% block title %}Login | K29Photo{% endblock %}
-
-{% block content %}
-
+<!DOCTYPE html>
+<html>
+<head>
+    <title>K29Photo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
     <h2>Sign In</h2>
 
     <form action="/login" method="POST">
@@ -29,5 +30,5 @@
     
     <p>Don't have an account? <a href="/register">Register here</a></p>
     <p><a href="/">Back to Home</a></p>
-
-{%endblock%}
+</body>
+</html>

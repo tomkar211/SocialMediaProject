@@ -1,6 +1,10 @@
-{% extends "base.html" %}
-
-{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>K29Photo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
     <main class="hero-card">
         <h1><span class="k29">K29</span><span class="photo">Photo</span></h1>
         <p>A place to share your favorite pics.</p>
@@ -15,4 +19,5 @@
             &copy; K29Photo
         </div>
     </main>
-{% endblock %}
+</body>
+</html>
