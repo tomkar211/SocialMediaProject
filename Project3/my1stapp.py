@@ -222,7 +222,6 @@ def photos(album_id):
 
 @myapp.route('/albums')
 def albums():
-
     cursor = conn.cursor()
 
     query = """
@@ -251,5 +250,42 @@ def leaderboard():
     cursor.close()
     return render_template('leaderboard.html', users = leaderboard_users)
 
+@myapp.route('/my_albums', methods=['GET'])
+def my_albums():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    cursor = conn.cursor()
+
+    album_q = """
+            SELECT "album-id", "name", "date"
+            FROM ALBUMS 
+            WHERE "user-id" = %s
+            """
+    cursor.execute(album_q,(session['user_id'],))
+    albums_fetched = cursor.fetchall()
+    cursor.close()
+    return render_template('my_albums.html', albums = albums_fetched)
+
+@myapp.route('/my_albums/<int:album_id>', methods=['GET', 'POST'])
+def upload(album_id):
+    if request.method == 'POST':
+        image = request.files.get('photo')
+        caption = request.form.get('caption')
+        if image:
+            binary = image.read()
+            cursor = conn.cursor()
+            query = """
+                    INSERT INTO PHOTOS (caption, "data", "album-id")
+                    VALUES (%s, %s, %s)
+                    """
+            try: 
+                cursor.execute(query,(caption, binary, album_id))
+                conn.commit()
+            except:
+                conn.rollback()
+                return "Something went wrong :("
+            finally:
+                cursor.close()
+    return render_template('upload.html')
 if __name__ == '__main__':
     myapp.run(debug=True)
