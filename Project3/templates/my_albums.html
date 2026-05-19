@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Select an Album to Upload Your Photo</h2>
+
+    {% if albums %}
+        <ul>
+            {% for album in albums %}
+            <li>
+                <!-- Change 'upload_photo' to 'upload' here -->
+                <a href="{{ url_for('upload', album_id=album[0]) }}">
+                    <strong>{{ album[1] }}</strong>
+                </a>
+                
+                <div>Created: {{ album[2] }}</div>
+                
+                <p>
+                    <!-- And change it here as well -->
+                    <a href="{{ url_for('upload', album_id=album[0]) }}">
+                       Select This Album
+                    </a>
+                </p>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>You haven't created any albums yet.</p>
+    {% endif %}       
+{% endblock %}

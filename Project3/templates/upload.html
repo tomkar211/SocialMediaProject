@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Upload a Photo</h1>
+        <form action="{{ url_for('upload_photo', album_id=album_id) }}" method="POST" enctype="multipart/form-data">
+            <label for="photo">Choose a photo</label>
+            <p>
+                <input type = "file" id="upload" name="photo" accept=".png, .jpg, .jpeg, image/png, image/jpeg">
+
+                <label for="caption">Caption</label><br>
+                <input type="text" name="caption" id="caption" placeholder="Caption your photo:"><br><br>
+        </p>
+        <button type="submit">Upload</button>
+    </form>
+{% endblock %}
