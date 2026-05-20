@@ -48,9 +48,9 @@ def register():
         cursor = conn.cursor()
         # Εισαγωγή του νέου λογαριασμού στη βάση.
         insert_query = """ 
-            INSERT INTO USERS (first_name, last_name, email, "date-of-birth", town, gender, "password")
-            VALUES (%s, %s, %s, %s, %s, %s, %s)
-            """
+                        INSERT INTO USERS (first_name, last_name, email, "date-of-birth", town, gender, "password")
+                        VALUES (%s, %s, %s, %s, %s, %s, %s)
+                       """
 
         try:
             data_tuple = (f_name, l_name, email, dob, town, gender, pwd)
@@ -68,7 +68,7 @@ def register():
             conn.rollback()
             if cursor:
                 cursor.close()
-            return f"Error: There seems to be an account with this email already in use :("
+            return "Error: There seems to be an account with this email already in use :("
 
     return render_template('register.html')
 
@@ -233,6 +233,48 @@ def albums():
     cursor.close()
     return render_template('albums.html', albums = albums_fetched)
 
+
+@myapp.route('/my_albums', methods=['GET', 'POST'])
+def my_albums():
+
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    
+    user_id = session['user_id']
+
+    query = """
+            SELECT "album-id", "name", "date"
+            FROM ALBUMS 
+            WHERE "user-id" = %s
+            """
+    cursor = conn.cursor()
+    cursor.execute(query,(user_id,))
+    albums_fetched = cursor.fetchall()
+    return render_template('my_albums.html', albums = albums_fetched)
+
+@myapp.route('/delete_album/<int:album_id>', methods = ['POST'])
+def delete_album(album_id):
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    
+    user_id = session['user_id']
+
+    query = """
+            DELETE FROM ALBUMS 
+            WHERE "album-id" = %s
+            AND "user-id" = %s
+            """
+    cursor = conn.cursor()
+    try:
+        cursor.execute(query,(album_id, user_id,))
+    except:
+        conn.rollback()
+        cursor.close()
+        return 'Uh Oh something went wrong :('
+    conn.commit()
+    cursor.close()
+    return redirect(url_for('my_albums'))
+
 @myapp.route('/leaderboard')
 def leaderboard():
 
@@ -262,9 +304,17 @@ def upload():
         photo = request.files.get("photo")
         caption = request.form.get("caption")
         file_binary_data = psycopg2.Binary(photo.read()) if photo else None
-        query = 'INSERT INTO PHOTOS (caption, data, "album-id") VALUES(%s, %s, %s)'
-        cursor.execute(query, (caption, file_binary_data, album_id))
-        conn.commit()
+        query = """
+                INSERT INTO PHOTOS (caption, data, "album-id") 
+                VALUES(%s, %s, %s)
+                """
+        try:
+            cursor.execute(query, (caption, file_binary_data, album_id))
+            conn.commit()
+        except:
+            conn.rollback()
+            cursor.close()
+            return 'Uh Oh, something went wrong while uploading your photo :('
         cursor.close()
         return render_template('success_up.html')
 
@@ -288,8 +338,10 @@ def create_album():
         name = request.form.get('album_name')
         date = request.form.get('album_date')
         cursor = conn.cursor()
-        query = """INSERT INTO ALBUMS (name,date,"user-id")
-                   VALUES (%s,%s,%s)"""
+        query = """
+                INSERT INTO ALBUMS (name,date,"user-id")
+                VALUES (%s,%s,%s)
+                """
         cursor.execute(query, (name,date,user_id))
         conn.commit()
         cursor.close()

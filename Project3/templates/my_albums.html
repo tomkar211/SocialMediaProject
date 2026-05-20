@@ -1,29 +1,29 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <h2>Select an Album to Upload Your Photo</h2>
+    <h2>Your Albums</h2>
 
-    {% if albums %}
+    {%if albums%}
         <ul>
             {% for album in albums %}
-            <li>
-                <!-- Change 'upload_photo' to 'upload' here -->
-                <a href="{{ url_for('upload', album_id=album[0]) }}">
-                    <strong>{{ album[1] }}</strong>
+            <li class = "album-list">
+                <a href = "{{url_for('photos', album_id = album[0])}}" class="a-link">
+                    <strong>{{album[1]}} </strong>
                 </a>
+                <div class="album-date">{{ album[2] }}</div>
+                <form action="{{ url_for('delete_album', album_id=album[0]) }}"
+                    method="POST">
+                    
+                    <button type="submit" class="delete-button">
+                        Delete
+                    </button>
+                </form>
                 
-                <div>Created: {{ album[2] }}</div>
-                
-                <p>
-                    <!-- And change it here as well -->
-                    <a href="{{ url_for('upload', album_id=album[0]) }}">
-                       Select This Album
-                    </a>
-                </p>
             </li>
             {% endfor %}
         </ul>
     {% else %}
-        <p>You haven't created any albums yet.</p>
+        <p>No albums to show yet.</p>
     {% endif %}       
+
 {% endblock %}
