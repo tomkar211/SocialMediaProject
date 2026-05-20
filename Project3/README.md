@@ -1,0 +1,14 @@
+1. [x] Εγγραφή Χρήστη (User Registration)
+2. [x] Πρόσθεση και Προβολή Φίλων (Adding & Listing of Friends)
+3. [x] Δραστηριότητα Χρηστών (User Activity)
+4. [x] Περιήγηση Εικόνων και Άλμπουμ (Viewing Photos and Albums)
+5. [x] Δημιουργία Φωτογραφιών και Άλμπουμ (Creation of Photos and Albums)
+6. [ ] Προβολή Φωτογραφιών μέσω Ετικετών (Viewing Photos by Tags)
+7. [ ] Προβολή όλων των Φωτογραφιών με την Βοήθεια της Ονομασίας Ετικετών (Viewing Photos by Tag Name)
+8. [ ] Προβολή των Πιο Δημοφιλών Φωτογραφιών ( Viewing Most Popular Tags)
+9. [ ] Ψάξιμο για Φωτογραφίες (Photo Search)
+10. [ ] Δημοσίευση (Post) Σχολίου
+11. [ ] Λειτουργία Like
+12. [ ] Αναζήτηση στα Σχόλια
+13. [ ] Σύσταση Φίλου
+14. [ ] Λειτουργία “You-may-also-like”

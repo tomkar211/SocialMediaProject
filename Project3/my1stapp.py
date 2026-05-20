@@ -121,8 +121,10 @@ def login():
 
         if user:
             session['user_id'] = user[0] 
+            cursor.close()
             return redirect(url_for('profile'))
         else:
+            cursor.close()
             return "Invalid email or password. <a href='/login'>Try again</a>"
     
     return render_template('login.html')
@@ -147,7 +149,7 @@ def profile():
 
     if res:
         user_name = res[0]
-    
+        cursor.close()
         return render_template('profile.html', name=user_name)
     
     return "User not found."
@@ -195,6 +197,7 @@ def friends():
         cursor.close()
         return render_template('friends.html', friends=friend_results)
     except:
+        conn.rollback()
         return "Uh Oh something went wrong :("
     
 @myapp.route('/logout')
@@ -202,11 +205,16 @@ def logout():
     session.clear()
     return redirect(url_for('home'))
 
-@myapp.route('/album/<int:album_id>')
-def photos(album_id):
+@myapp.route('/album/<int:album_id>/<int:albumIdUser>')
+def photos(album_id, albumIdUser):
+    if 'user_id' not in session:
+        user_id = -1
+    else:
+        user_id = session['user_id']
+
     cursor = conn.cursor()
     query = """
-            SELECT caption, data
+            SELECT "photo-id", caption, data
             FROM PHOTOS
             WHERE "album-id" = %s
             """
@@ -214,25 +222,24 @@ def photos(album_id):
     photo_binary = cursor.fetchall()
     photos_b64 = []
     for photo in photo_binary :
-        b64_img = base64.b64encode(photo[1]).decode('utf-8')
-        photos_b64.append((photo[0], b64_img))
+        b64_img = base64.b64encode(photo[2]).decode('utf-8')
+        photos_b64.append((photo[0], photo[1], b64_img))
     
     cursor.close()
-    return render_template('photos.html', photos=photos_b64)
+    return render_template('photos.html', photos=photos_b64, user_id = user_id, album_user_id = albumIdUser, albumId = album_id)
 
 @myapp.route('/albums')
 def albums():
     cursor = conn.cursor()
 
     query = """
-            SELECT "album-id", "name", "date"
+            SELECT "album-id", "name", "date", "user-id"
             FROM ALBUMS 
             """
     cursor.execute(query)
     albums_fetched = cursor.fetchall()
     cursor.close()
     return render_template('albums.html', albums = albums_fetched)
-
 
 @myapp.route('/my_albums', methods=['GET', 'POST'])
 def my_albums():
@@ -243,13 +250,14 @@ def my_albums():
     user_id = session['user_id']
 
     query = """
-            SELECT "album-id", "name", "date"
+            SELECT "album-id", "name", "date", "user-id"
             FROM ALBUMS 
             WHERE "user-id" = %s
             """
     cursor = conn.cursor()
     cursor.execute(query,(user_id,))
     albums_fetched = cursor.fetchall()
+    cursor.close()
     return render_template('my_albums.html', albums = albums_fetched)
 
 @myapp.route('/delete_album/<int:album_id>', methods = ['POST'])
@@ -275,20 +283,42 @@ def delete_album(album_id):
     cursor.close()
     return redirect(url_for('my_albums'))
 
-@myapp.route('/leaderboard')
-def leaderboard():
-
-    cursor = conn.cursor()
+@myapp.route('/delete_photo/<int:photo_id>/<int:albumId>/<int:idUser>', methods = ['POST'])
+def delete_photo(photo_id, albumId, idUser):
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
 
     query = """
-            SELECT "first_name", "last_name", activity
-            FROM USERS
-            ORDER BY activity DESC
-            LIMIT 10;
+            DELETE FROM PHOTOS 
+            WHERE "photo-id" = %s
             """
-    cursor.execute(query)
-    leaderboard_users = cursor.fetchall()
+    cursor = conn.cursor()
+    try:
+        cursor.execute(query,(photo_id,))
+    except:
+        conn.rollback()
+        cursor.close()
+        return 'Uh Oh something went wrong :('
+    conn.commit()
     cursor.close()
+    return redirect(url_for('photos', album_id = albumId, albumIdUser = idUser))
+
+@myapp.route('/leaderboard')
+def leaderboard():
+    cursor = conn.cursor()
+    try:
+        query = """
+                SELECT "first_name", "last_name", activity
+                FROM USERS
+                ORDER BY activity DESC
+                LIMIT 10;
+                """
+        cursor.execute(query)
+        leaderboard_users = cursor.fetchall()
+        cursor.close()
+    except:
+        conn.rollback()
+        return "Uh Oh something went wrong :("
     return render_template('leaderboard.html', users = leaderboard_users)
 
 @myapp.route('/upload', methods=['GET', 'POST'])
@@ -347,5 +377,6 @@ def create_album():
         cursor.close()
         return render_template('success_album.html')
     return render_template('create_album.html')
+
 if __name__ == '__main__':
     myapp.run(debug=True)
