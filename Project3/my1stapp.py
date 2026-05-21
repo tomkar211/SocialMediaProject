@@ -207,10 +207,10 @@ def logout():
 
 @myapp.route('/album/<int:album_id>/<int:albumIdUser>')
 def photos(album_id, albumIdUser):
-    if 'user_id' not in session:
-        redirect(url_for('login'))
-    else:
+    if 'user_id' in session:
         user_id = session['user_id']
+    else:
+        user_id = None
 
     cursor = conn.cursor()
     query = """
