@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <h2>Search for Photos</h2>
+
+    <form method="POST">
+        <input name="psrch" placeholder="Search tags related to want you want to see" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+    {% if photos %}
+        <h3>Results:</h3>
+            {% for photo in photos %}
+                    <div class="photo-card">
+                        <img src="data:image/jpeg;base64,{{ photo[2] }}" alt="{{ photo[1] }}" class="display-img">
+                        <p><strong>{{ photo[1] }}</strong></p>
+                    </div>
+                {% endfor %}
+            </div>
+    {% else %}
+            <p>No photos found matching the tag.</p>
+    {% endif %}
+{%endblock%}

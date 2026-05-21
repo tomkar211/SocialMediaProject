@@ -208,7 +208,7 @@ def logout():
 @myapp.route('/album/<int:album_id>/<int:albumIdUser>')
 def photos(album_id, albumIdUser):
     if 'user_id' not in session:
-        user_id = -1
+        redirect(url_for('login'))
     else:
         user_id = session['user_id']
 
@@ -327,26 +327,52 @@ def upload():
         return redirect(url_for('login'))
     
     user_id = session['user_id']
+    tag_list = []
 
     if request.method == 'POST':
         cursor = conn.cursor()
         album_id = request.form.get("album-id")
         photo = request.files.get("photo")
         caption = request.form.get("caption")
+        tag_input = request.form.get("tag")
         file_binary_data = psycopg2.Binary(photo.read()) if photo else None
+
+        if tag_input:
+            tag_list = [item.strip() for item in tag_input.split(",")]
+
         query = """
                 INSERT INTO PHOTOS (caption, data, "album-id") 
                 VALUES(%s, %s, %s)
+                RETURNING "photo-id";
                 """
+        tag_ins = """
+                INSERT INTO TAGS("name")
+                VALUES(%s)
+                ON CONFLICT ("name") DO NOTHING;
+                
+                """
+        photo_tag_ins = """
+                        INSERT INTO PHOTO_TAGS("photo-id", "name")
+                        VALUES(%s, %s)
+                        """
         try:
             cursor.execute(query, (caption, file_binary_data, album_id))
+            photo_id = cursor.fetchone()[0]
+
+            for tag in tag_list:
+                cursor.execute(tag_ins,(tag,))
+                cursor.execute(photo_tag_ins,(photo_id, tag,))
+
             conn.commit()
+            return render_template('success_up.html')
+
         except:
             conn.rollback()
             cursor.close()
             return 'Uh Oh, something went wrong while uploading your photo :('
-        cursor.close()
-        return render_template('success_up.html')
+        
+        finally:
+            cursor.close()
 
     cursor = conn.cursor()
     query = """SELECT "album-id", name
@@ -377,6 +403,50 @@ def create_album():
         cursor.close()
         return render_template('success_album.html')
     return render_template('create_album.html')
+
+@myapp.route('/search_photos', methods=['GET', 'POST'])
+@myapp.route('/search_photos/<tag>', methods=['GET'])
+def search_photos(tag = None):
+    photos_b64 = []
+
+    if request.method == 'POST':
+        tag = request.form.get('psrch')
+    if tag:
+        cursor = conn.cursor()
+        query = """
+                SELECT p."photo-id", p.caption, p.data, t."name"
+                FROM  PHOTOS p, PHOTO_TAGS t
+                WHERE t."name" = %s
+                    AND p."photo-id" = t."photo-id"
+                """
+        try:
+            string = tag
+            cursor.execute(query,(string,))
+            photo_binary =  cursor.fetchall()
+            for photo in photo_binary :
+                b64_img = base64.b64encode(photo[2]).decode('utf-8')
+                photos_b64.append((photo[0], photo[1], b64_img))
+
+        except:
+            return 'Uh Oh something went wrong'
+        finally:
+            cursor.close()
+
+    return render_template('search_photos.html', photos=photos_b64)
+
+@myapp.route('/tags')
+def tags():
+    query = """
+            SELECT "name"
+            FROM TAGS
+            """
+    cursor = conn.cursor()
+    
+    cursor.execute(query)
+    tags_fetched = cursor.fetchall()
+    return render_template('tags.html', tags = tags_fetched)
+        
+
 
 if __name__ == '__main__':
     myapp.run(debug=True)

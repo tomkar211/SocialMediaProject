@@ -3,8 +3,8 @@
 3. [x] Δραστηριότητα Χρηστών (User Activity)
 4. [x] Περιήγηση Εικόνων και Άλμπουμ (Viewing Photos and Albums)
 5. [x] Δημιουργία Φωτογραφιών και Άλμπουμ (Creation of Photos and Albums)
-6. [ ] Προβολή Φωτογραφιών μέσω Ετικετών (Viewing Photos by Tags)
-7. [ ] Προβολή όλων των Φωτογραφιών με την Βοήθεια της Ονομασίας Ετικετών (Viewing Photos by Tag Name)
+6. [x] Προβολή Φωτογραφιών μέσω Ετικετών (Viewing Photos by Tags)
+7. [x] Προβολή όλων των Φωτογραφιών με την Βοήθεια της Ονομασίας Ετικετών (Viewing Photos by Tag Name)
 8. [ ] Προβολή των Πιο Δημοφιλών Φωτογραφιών ( Viewing Most Popular Tags)
 9. [ ] Ψάξιμο για Φωτογραφίες (Photo Search)
 10. [ ] Δημοσίευση (Post) Σχολίου

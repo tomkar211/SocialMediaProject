@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>All Tags</h2>
+
+    {% if tags %}
+        <ul>
+            {% for tag in tags %}
+                <li class="tag-list">
+                        <a href = "{{url_for('search_photos', tag = tag[0])}}" class="a-link">
+                            <strong>{{tag[0]}}</strong>
+                        </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No tags found in the database.</p>
+    {% endif %}
+    <hr>
+{% endblock %}
