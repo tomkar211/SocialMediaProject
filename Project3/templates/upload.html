@@ -5,7 +5,7 @@
     <p>Show us your best shot! Upload a photo to share with the world.</p>
     <form action="/upload" method="POST" enctype="multipart/form-data">
         <label for="title-album">Choose Album:</label>
-        <select name="album-id">
+        <select name="album-id" required>
             <option value="" disabled selected>--Select Album--</option>
             {% if albums %}
                 {% for album in albums %}

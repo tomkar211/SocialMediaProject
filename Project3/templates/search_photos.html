@@ -3,12 +3,12 @@
 {% block content %}
 
     <h2>Search for Photos</h2>
-
-    <form method="POST">
-        <input name="psrch" placeholder="Search tags related to want you want to see" required>
-        <button type="submit">Search</button>
-    </form>
-
+    {% if status == 'search' %}
+        <form method="POST">
+            <input name="psrch" placeholder="Search tags related to want you want to see" required>
+            <button type="submit">Search</button>
+        </form>
+    {% endif %}
     <hr>
     {% if photos %}
         <h3>Results:</h3>

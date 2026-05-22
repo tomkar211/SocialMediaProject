@@ -221,12 +221,32 @@ def photos(album_id, albumIdUser):
     cursor.execute(query,(album_id,))
     photo_binary = cursor.fetchall()
     photos_b64 = []
-    for photo in photo_binary :
+    query = """
+            SELECT COUNT("user-id")
+            FROM LIKES
+            WHERE "photo-id" = %s
+            """
+    has_liked = """
+            SELECT COUNT("user-id")
+            FROM LIKES
+            WHERE "photo-id" = %s AND "user-id" = %s
+            """
+    for photo in photo_binary:
+        cursor.execute(query,(photo[0],))
+        temp = cursor.fetchone()
+        like = temp[0]
+        cursor.execute(has_liked,(photo[0],user_id))
+        temp = cursor.fetchone()
+        liked = temp[0]
         b64_img = base64.b64encode(photo[2]).decode('utf-8')
-        photos_b64.append((photo[0], photo[1], b64_img))
+        photos_b64.append((photo[0], photo[1], b64_img, like, liked))
+
+    cursor.execute(query,(user_id,))
+    temp = cursor.fetchone()
+    liked = temp[0]
     
     cursor.close()
-    return render_template('photos.html', photos=photos_b64, user_id = user_id, album_user_id = albumIdUser, albumId = album_id)
+    return render_template('photos.html', photos=photos_b64, user_id = user_id, album_user_id = albumIdUser, albumId = album_id, userId = user_id)
 
 @myapp.route('/albums')
 def albums():
@@ -405,8 +425,8 @@ def create_album():
     return render_template('create_album.html')
 
 @myapp.route('/search_photos', methods=['GET', 'POST'])
-@myapp.route('/search_photos/<tag>', methods=['GET'])
-def search_photos(tag = None):
+@myapp.route('/search_photos/<tag>/<stat>', methods=['GET'])
+def search_photos(tag = None, stat = 'search'):
     photos_b64 = []
 
     if request.method == 'POST':
@@ -420,19 +440,22 @@ def search_photos(tag = None):
                     AND p."photo-id" = t."photo-id"
                 """
         try:
-            string = tag
-            cursor.execute(query,(string,))
-            photo_binary =  cursor.fetchall()
-            for photo in photo_binary :
-                b64_img = base64.b64encode(photo[2]).decode('utf-8')
-                photos_b64.append((photo[0], photo[1], b64_img))
+            string = tag.split()
+            photo_binary = []
+            for str in string:
+                cursor.execute(query,(str,))
+                photo_binary.append(cursor.fetchall())
+            for i in range(len(photo_binary)):
+                for photo in photo_binary[i] :
+                    b64_img = base64.b64encode(photo[2]).decode('utf-8')
+                    photos_b64.append((photo[0], photo[1], b64_img))
 
         except:
             return 'Uh Oh something went wrong'
         finally:
             cursor.close()
 
-    return render_template('search_photos.html', photos=photos_b64)
+    return render_template('search_photos.html', photos=photos_b64, status = stat)
 
 @myapp.route('/tags')
 def tags():
@@ -446,6 +469,40 @@ def tags():
     tags_fetched = cursor.fetchall()
     return render_template('tags.html', tags = tags_fetched)
         
+@myapp.route('/pop_tag')
+def pop_tag():
+    query = """
+            SELECT "name", COUNT("name") AS usage
+            FROM PHOTO_TAGS
+            GROUP BY "name"
+            ORDER BY usage DESC
+            LIMIT 5;
+            """
+    cursor = conn.cursor()
+    
+    cursor.execute(query)
+    tags_fetched = cursor.fetchall()
+    return render_template('tags.html', tags = tags_fetched)
+
+@myapp.route('/likes/<album_id>/<albumIdUser>/<photoId>/<userId>', methods=['POST'])
+def likes(album_id, albumIdUser, photoId, userId):
+    cursor = conn.cursor()
+    query = """
+            INSERT INTO LIKES ("user-id", "photo-id") VALUES(%s, %s)     
+            """
+    try:
+        cursor.execute(query, (userId, photoId,))
+        conn.commit()
+    except:
+        conn.rollback()
+        return 'BOOM!'
+    finally:
+        cursor.close()
+    return redirect(url_for('photos', album_id = album_id, albumIdUser = albumIdUser))
+
+@myapp.route('/comments')
+def comments():
+    return
 
 
 if __name__ == '__main__':

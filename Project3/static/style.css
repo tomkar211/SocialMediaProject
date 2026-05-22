@@ -30,6 +30,20 @@ nav {
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
+.button-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;           
+}
+
+.caption {
+  margin-top: 0;
+}
+
+.numlikes {
+  transform: translateY(-1px);
+}
+
 .display-img {
     width: 100%;
     height: 200px;
@@ -81,4 +95,40 @@ nav {
 .logout:active {
   transform: translateY(0);
   box-shadow: 0 2px 4px rgba(204, 46, 46, 0.2);
+}
+
+.like-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.like-icon {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: #65676b;        
+  stroke-width: 2;
+}
+
+.like-button:hover {
+  transform: scale(1.1);
+  stroke: #8e8e8e;
+}
+
+/* --- THE FLASK ACTIVATED STATE --- */
+/* If Flask includes the 'liked' class, this styling triggers automatically */
+.like-button.liked {
+  color: #e0245e;
+  background-color: #fce8f0;
+}
+
+.like-button.liked .like-icon {
+  fill: #e0245e;          /* Fills the heart red */
+  stroke: #e0245e;
 }

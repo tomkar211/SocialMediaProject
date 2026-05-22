@@ -7,7 +7,7 @@
         <ul>
             {% for tag in tags %}
                 <li class="tag-list">
-                        <a href = "{{url_for('search_photos', tag = tag[0])}}" class="a-link">
+                        <a href = "{{url_for('search_photos', tag = tag[0], stat = 'tag')}}" class="a-link">
                             <strong>{{tag[0]}}</strong>
                         </a>
                 </li>
