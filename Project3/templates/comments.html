@@ -4,8 +4,11 @@
     <h2>Comments</h2>
     <br>
     {% if curruser != puser[0] %}
-        <p>Type your comment here: </p>
-        <input type="text" name="text" style="width: 400px; padding-bottom: 20px;" placeholder="Type here...">
+        <form method = "POST">
+            <p>Type your comment here: </p>
+            <input type="text" name="text" style="width: 400px; padding-bottom: 20px;" placeholder="Type here...">
+            <button type = "upload">Post Comment</button>
+        </form>
     {% endif %}
 
     {%if comments%}
@@ -14,8 +17,8 @@
             <li class = "comment">
                 <strong>{{ comment[0] }} {{ comment[1] }}</strong>
                 <br>
-                <p>{{ comment[2] }}</p>
-                <p> {{ comment[3] }} </p>
+                <div>{{ comment[2] }}</div>
+                <div>Posted on: {{ comment[3] }} </div>
             </li>
             {% endfor %}
         </ul>
