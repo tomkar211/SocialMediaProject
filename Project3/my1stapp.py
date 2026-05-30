@@ -428,13 +428,17 @@ def create_album():
 @myapp.route('/search_photos/<tag>/<stat>', methods=['GET'])
 def search_photos(tag = None, stat = 'search'):
     photos_b64 = []
+    if 'user_id' in session:
+        user_id = session['user_id']
+    else:
+        user_id = None
 
     if request.method == 'POST':
         tag = request.form.get('psrch')
     if tag:
         cursor = conn.cursor()
         query = """
-                SELECT p."photo-id", p.caption, p.data, t."name"
+                SELECT p."photo-id", p.caption, p.data
                 FROM  PHOTOS p, PHOTO_TAGS t
                 WHERE t."name" = %s
                     AND p."photo-id" = t."photo-id"
@@ -445,17 +449,34 @@ def search_photos(tag = None, stat = 'search'):
             for str in string:
                 cursor.execute(query,(str,))
                 photo_binary.append(cursor.fetchall())
-            for i in range(len(photo_binary)):
-                for photo in photo_binary[i] :
-                    b64_img = base64.b64encode(photo[2]).decode('utf-8')
-                    photos_b64.append((photo[0], photo[1], b64_img))
 
+            query = """
+                    SELECT COUNT("user-id")
+                    FROM LIKES
+                    WHERE "photo-id" = %s
+                    """
+            has_liked = """
+                        SELECT COUNT("user-id")
+                        FROM LIKES
+                        WHERE "photo-id" = %s AND "user-id" = %s
+                        """
+            for i in range(len(photo_binary)):
+                for photo in photo_binary[i]:
+                    cursor.execute(query,(photo[0],))
+                    temp = cursor.fetchone()
+                    like = temp[0]
+                    cursor.execute(has_liked,(photo[0],user_id))
+                    temp = cursor.fetchone()
+                    liked = temp[0]
+                    b64_img = base64.b64encode(photo[2]).decode('utf-8')
+                    photos_b64.append((photo[0], photo[1], b64_img, like, liked))
         except:
-            return 'Uh Oh something went wrong'
+           return 'Uh Oh something went wrong'
         finally:
+            conn.rollback()
             cursor.close()
 
-    return render_template('search_photos.html', photos=photos_b64, status = stat)
+    return render_template('search_photos.html', photos=photos_b64, status = stat, user_id = user_id, album_user_id = -1, albumId = -1, userId = user_id)
 
 @myapp.route('/tags')
 def tags():
@@ -485,7 +506,7 @@ def pop_tag():
     return render_template('tags.html', tags = tags_fetched)
 
 @myapp.route('/likes/<album_id>/<albumIdUser>/<photoId>/<userId>', methods=['POST'])
-def likes(album_id, albumIdUser, photoId, userId):
+def likes(album_id = -1, albumIdUser = -1, photoId = -1, userId = -1):
     cursor = conn.cursor()
     query = """
             INSERT INTO LIKES ("user-id", "photo-id") VALUES(%s, %s)     
@@ -498,7 +519,7 @@ def likes(album_id, albumIdUser, photoId, userId):
         return 'BOOM!'
     finally:
         cursor.close()
-    return redirect(url_for('photos', album_id = album_id, albumIdUser = albumIdUser))
+    return redirect(request.referrer)
 
 
 @myapp.route('/liked_by/<photoId>', methods=['GET'])
@@ -515,10 +536,46 @@ def liked_by(photoId):
     cursor.close()
     return render_template('liked_by.html', names = liked)
 
-@myapp.route('/comments')
-def comments():
-    return
+@myapp.route('/comments/<photoId>/<curruser>', methods=['GET', 'POST'])
+def comments(photoId, curruser):
+    if 'user_id' in session:
+        user_id = session['user_id']
+    else:
+        user_id = None
+    
+    cursor = conn.cursor()
 
+    if request.method == 'POST':
+        text = request.form.get("text")
+        query = """
+                INSERT INTO "COMMENTS" ("text", "post-date", "user-id", "photo-id")
+                VALUES(%s, CURRENT_DATE, %s, %s)
+                """
+        
+        cursor.execute(query, (text,user_id,photoId))
+        conn.commit()
+        cursor.close()
+        return redirect(url_for('comments', photoId = photoId, curruser = curruser))
+    else:
+        query = """
+                SELECT u."first_name", u.last_name, c."text", c."post-date"
+                FROM "COMMENTS" c, USERS u
+                WHERE u."user-id" = c."user-id" AND c."photo-id" = %s
+                """
+        cursor.execute(query, (photoId,))
+        comm = cursor.fetchall()
+
+        query = """
+                SELECT a."user-id"
+                FROM PHOTOS p, ALBUMS a
+                WHERE p."photo-id" = %s AND p."album-id" = a."album-id"
+                """
+        cursor.execute(query, (photoId,))
+        
+        photouser = cursor.fetchall()
+        cursor.close()
+        return render_template('comments.html', comments = comm, curruser = user_id, puser = photouser[0])
+    
 
 if __name__ == '__main__':
     myapp.run(debug=True)

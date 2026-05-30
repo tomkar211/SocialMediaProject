@@ -121,15 +121,13 @@ nav {
   stroke: #8e8e8e;
 }
 
-/* --- THE FLASK ACTIVATED STATE --- */
-/* If Flask includes the 'liked' class, this styling triggers automatically */
 .like-button.liked {
   color: #e0245e;
   background-color: #fce8f0;
 }
 
 .like-button.liked .like-icon {
-  fill: #e0245e;          /* Fills the heart red */
+  fill: #e0245e;
   stroke: #e0245e;
 }
 
@@ -141,4 +139,32 @@ nav {
 
 .liked_by:visited{
   color:black;
+}
+
+.comment-button{
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.comment-icon {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: #65676b;        
+  stroke-width: 2;
+}
+
+.comment-button:hover {
+  transform: scale(1.1);
+  stroke: #8e8e8e;
+}
+
+.comment{
+
 }

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Comments</h2>
+    <br>
+    {% if curruser != puser[0] %}
+        <p>Type your comment here: </p>
+        <input type="text" name="text" style="width: 400px; padding-bottom: 20px;" placeholder="Type here...">
+    {% endif %}
+
+    {%if comments%}
+        <ul>
+            {% for comment in comments %}
+            <li class = "comment">
+                <strong>{{ comment[0] }} {{ comment[1] }}</strong>
+                <br>
+                <p>{{ comment[2] }}</p>
+                <p> {{ comment[3] }} </p>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No comments.</p>
+    {% endif %}       
+
+{% endblock %}
