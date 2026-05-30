@@ -132,3 +132,13 @@ nav {
   fill: #e0245e;          /* Fills the heart red */
   stroke: #e0245e;
 }
+
+.liked_by{
+  color: black;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.liked_by:visited{
+  color:black;
+}

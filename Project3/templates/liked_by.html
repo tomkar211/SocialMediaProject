@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Liked By:</h2>
+
+    {% if names %}
+        <ul>
+            {% for name in names %}
+                <li class="name-list">
+                        <strong>{{ name[0] }} {{ name[1] }}</strong>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No one has liked this post.</p>
+    {% endif %}
+    <hr>
+{% endblock %}

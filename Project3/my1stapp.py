@@ -500,6 +500,21 @@ def likes(album_id, albumIdUser, photoId, userId):
         cursor.close()
     return redirect(url_for('photos', album_id = album_id, albumIdUser = albumIdUser))
 
+
+@myapp.route('/liked_by/<photoId>', methods=['GET'])
+def liked_by(photoId):
+    cursor = conn.cursor()
+    
+    query = """
+            SELECT u."first_name", u.last_name
+            FROM LIKES l, USERS u
+            WHERE l."photo-id" = %s AND l."user-id" = u."user-id"
+            """
+    cursor.execute(query, (photoId,))
+    liked = cursor.fetchall()
+    cursor.close()
+    return render_template('liked_by.html', names = liked)
+
 @myapp.route('/comments')
 def comments():
     return
