@@ -8,51 +8,56 @@
             {% for photo in photos %}
                 <div class="photo-card">
                     <img src="data:image/jpeg;base64,{{ photo[2] }}" alt="{{ photo[1] }}" class="display-img">
-                    {% if userId %}
-                        <form action="{{ url_for('likes', album_id = albumId, albumIdUser = album_user_id, photoId = photo[0], userId = userId) }}" method="POST">
-                            <div class="button-group">
-                                <button class="like-button {% if photo[4] %}liked{% endif %}" aria-label="Like this post">
-                                    <svg class="like-icon" viewBox="0 0 24 24">
-                                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                                    </svg>
-                                </button>
-                                <a href = "{{url_for('liked_by', photoId = photo[0])}}" class = liked_by>{{ photo[3] }}</a>
-                            </div>
-                        </form>
-                    {% else %}
-                            <div class="button-group">
-                                <button class="like-button {% if photo[4] %}liked{% endif %}" aria-label="Like this post" disabled>
-                                    <svg class="like-icon" viewBox="0 0 24 24">
-                                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                                    </svg>
-                                </button>
-                                <a href = "{{url_for('liked_by', photoId = photo[0])}}" class = liked_by>{{ photo[3] }}</a>
-                            </div>
+                    <div class="post-footer">
+                        <div class="post-interaction">
+                            {% if userId %}
+                                <form action="{{ url_for('likes', album_id = albumId, albumIdUser = album_user_id, photoId = photo[0], userId = userId) }}" method="POST">
+                                    <div class="button-group">
+                                        <button class="like-button {% if photo[4] %}liked{% endif %}" aria-label="Like this post">
+                                            <svg class="like-icon" viewBox="0 0 24 24">
+                                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                            </svg>
+                                        </button>
+                                        <a href = "{{url_for('liked_by', photoId = photo[0])}}" class = liked_by>{{ photo[3] }}</a>
+                                    </div>
+                                </form>
+                            {% else %}
+                                    <div class="button-group">
+                                        <button class="like-button {% if photo[4] %}liked{% endif %}" aria-label="Like this post" disabled>
+                                            <svg class="like-icon" viewBox="0 0 24 24">
+                                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                            </svg>
+                                        </button>
+                                        <a href = "{{url_for('liked_by', photoId = photo[0])}}" class = liked_by>{{ photo[3] }}</a>
+                                    </div>
+
+
+                            {% endif %}
+                            <form action="{{ url_for('comments', photoId = photo[0], curruser = user_id or 'guest')}}" method="GET">
+                                    <div class="button-group">
+                                        <button class="comment-button">
+                                            <svg class="comment-icon" viewBox="0 0 24 24">
+                                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                                <line x1="9" y1="10" x2="15" y2="10"/>
+                                                <line x1="9" y1="14" x2="13" y2="14"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </form>
                             
-                            
-                    {% endif %}
-                    <form action="{{ url_for('comments', photoId = photo[0], curruser = user_id or 'guest')}}" method="GET">
-                            <div class="button-group">
-                                <button class="comment-button">
-                                    <svg class="comment-icon" viewBox="0 0 24 24">
-                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                                        <line x1="9" y1="10" x2="15" y2="10"/>
-                                        <line x1="9" y1="14" x2="13" y2="14"/>
-                                    </svg>
-                                </button>
-                            </div>
-                        </form>
+                            {% if user_id == album_user_id %}
+                                <form action="{{ url_for('delete_photo', photo_id=photo[0], albumId = albumId, idUser = album_user_id) }}" method="POST">
+                                    <button type="submit" class="delete-button">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="trash-icon">
+                                            <path d="M16 9v10H8V9h8m-1.5-6h-5l-1 1H5v2h14V4h-3.5l-1-1zM18 7H6v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7z"/>
+                                        </svg>
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
                     <p class="caption"><strong>{{ photo[1] }}</strong></p>
                 </div>
-                {% if user_id == album_user_id %}
-                    <form action="{{ url_for('delete_photo', photo_id=photo[0], albumId = albumId, idUser = album_user_id) }}"
-                    method="POST">
-                    
-                        <button type="submit" class="delete-button">
-                            Delete
-                        </button>
-                    </form>
-                {% endif %}
             {% endfor %}
         </div>
     {% else %}

@@ -165,6 +165,37 @@ nav {
   stroke: #8e8e8e;
 }
 
-.comment{
+.post-footer {
+  display: flex;
+  justify-content: space-between; /* Pushes the trash bin to the far right */
+  align-items: center;
+  width: 100%;                     /* Ensures it spans the full width of the card */
+  margin-bottom: 8px;              /* Spacing before the title text */
+}
 
+.post-interaction{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trash-icon {
+  width: 25px;
+  height: 25px;
+  fill: #555555;
+  transition: fill 0.2s ease; 
+}
+
+.delete-button{
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 70px;
+}
+
+.delete-button:hover .trash-icon {
+  fill: #ff4d4d;
 }

@@ -50,8 +50,8 @@ CREATE TABLE "COMMENTS"(
   "user-id" INTEGER,
   "photo-id" INTEGER,
   PRIMARY KEY("comment-id"),
-  FOREIGN KEY("user-id") REFERENCES USERS("user-id"),
-  FOREIGN KEY("photo-id") REFERENCES PHOTOS("photo-id")
+  FOREIGN KEY("user-id") REFERENCES USERS("user-id") ON DELETE CASCADE,
+  FOREIGN KEY("photo-id") REFERENCES PHOTOS("photo-id") ON DELETE CASCADE
 );
 
 

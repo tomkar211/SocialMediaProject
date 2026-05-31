@@ -239,10 +239,6 @@ def photos(album_id, albumIdUser):
         liked = temp[0]
         b64_img = base64.b64encode(photo[2]).decode('utf-8')
         photos_b64.append((photo[0], photo[1], b64_img, like, liked))
-
-    cursor.execute(query,(user_id,))
-    temp = cursor.fetchone()
-    liked = temp[0]
     
     cursor.close()
     return render_template('photos.html', photos=photos_b64, user_id = user_id, album_user_id = albumIdUser, albumId = album_id, userId = user_id)
@@ -535,7 +531,6 @@ def likes(album_id = -1, albumIdUser = -1, photoId = -1, userId = -1):
         cursor.close()
     return redirect(request.referrer)
 
-
 @myapp.route('/liked_by/<photoId>', methods=['GET'])
 def liked_by(photoId):
     cursor = conn.cursor()
@@ -626,7 +621,6 @@ def search_comments():
             
     return render_template('search_comments.html', comments = comments_fetched)
 
-
 @myapp.route('/recommended_friends')
 def recommended_friends():
     if 'user_id' in session:
@@ -645,6 +639,63 @@ def recommended_friends():
     friendOfFriend = cursor.fetchall()
     cursor.close()
     return render_template('recommended_users.html', users = friendOfFriend, userid = user_id)
+
+@myapp.route('/you_may_also_like')
+def you_may_also_like():
+    if 'user_id' in session:
+        user_id = session['user_id']
+    
+    cursor = conn.cursor()
+    query = """
+            WITH UserTags AS (SELECT name
+                              FROM PHOTO_TAGS
+                              WHERE "photo-id" IN (SELECT p."photo-id"
+                                                  FROM PHOTOS p, ALBUMS a
+                                                  WHERE p."album-id" = a."album-id" AND a."user-id" = %s)
+                              GROUP BY name
+                              ORDER BY COUNT(name) DESC, name ASC
+                              LIMIT 5)
+
+            SELECT "photo-id", caption, data
+            FROM PHOTOS
+            WHERE "photo-id" IN (SELECT "photo-id"
+                                 FROM PHOTO_TAGS
+                                 WHERE name IN (SELECT name FROM UserTags) AND "photo-id" NOT IN (SELECT p2."photo-id"
+                                                                                                  FROM PHOTOS p2, ALBUMS a2
+                                                                                                  WHERE a2."album-id" = p2."album-id" AND a2."user-id" = %s)
+                                 GROUP BY("photo-id")
+                                 ORDER BY COUNT(name))
+            """
+    cursor.execute(query, (user_id,user_id,))
+    photo_binary = cursor.fetchall()
+    photos_b64 = []
+    query = """
+            SELECT COUNT("user-id")
+            FROM LIKES
+            WHERE "photo-id" = %s
+            """
+    has_liked = """
+            SELECT COUNT("user-id")
+            FROM LIKES
+            WHERE "photo-id" = %s AND "user-id" = %s
+            """
+    for photo in photo_binary:
+        cursor.execute(query,(photo[0],))
+        temp = cursor.fetchone()
+        like = temp[0]
+        cursor.execute(has_liked,(photo[0],user_id))
+        temp = cursor.fetchone()
+        liked = temp[0]
+        b64_img = base64.b64encode(photo[2]).decode('utf-8')
+        photos_b64.append((photo[0], photo[1], b64_img, like, liked))
+
+    cursor.execute(query,(user_id,))
+    temp = cursor.fetchone()
+    liked = temp[0]
+
+    cursor.close()
+
+    return render_template('you_may_also_like.html', photos = photos_b64, user_id = user_id, userId = user_id, album_user_id = -1, albumId = -1)
 
 if __name__ == '__main__':
     myapp.run(debug=True)
