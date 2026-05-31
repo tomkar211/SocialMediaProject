@@ -99,23 +99,23 @@ CREATE TRIGGER check_self_comment_trigger
 BEFORE INSERT ON "COMMENTS"
 FOR EACH ROW EXECUTE FUNCTION check_self_comment();
 
-CREATE OR REPLACE FUNCTION dislike_fun() RETURNS TRIGGER AS $$
-BEGIN
-  IF EXISTS (
-    SELECT 1 FROM likes 
-    WHERE "photo-id" = NEW."photo-id" AND "user-id" = NEW."user-id"
-  ) THEN
-    DELETE FROM likes
-    WHERE "photo-id" = NEW."photo-id" AND "user-id" = NEW."user-id";
-    RETURN NULL;
-  ELSE
-    RETURN NEW;
-  END IF;
-END;
-$$ LANGUAGE plpgsql;
+-- CREATE OR REPLACE FUNCTION dislike_fun() RETURNS TRIGGER AS $$
+-- BEGIN
+--   IF EXISTS (
+--     SELECT 1 FROM likes 
+--     WHERE "photo-id" = NEW."photo-id" AND "user-id" = NEW."user-id"
+--   ) THEN
+--     DELETE FROM likes
+--     WHERE "photo-id" = NEW."photo-id" AND "user-id" = NEW."user-id";
+--     RETURN NULL;
+--   ELSE
+--     RETURN NEW;
+--   END IF;
+-- END;
+-- $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER dislike BEFORE INSERT ON LIKES
-FOR EACH ROW
-EXECUTE FUNCTION dislike_fun();
+-- CREATE TRIGGER dislike BEFORE INSERT ON LIKES
+-- FOR EACH ROW
+-- EXECUTE FUNCTION dislike_fun();
 
 	

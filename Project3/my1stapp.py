@@ -87,17 +87,16 @@ def search():
         if search : 
             cursor = conn.cursor()
             search_query = """
-                        SELECT first_name, last_name, "user-id"
+                        SELECT first_name, last_name, "user-id", email
                         FROM USERS
-                        WHERE first_name LIKE %s OR last_name LIKE %s 
+                        WHERE first_name LIKE %s OR last_name LIKE %s OR email LIKE %s
             """
             string = f"%{search}%"
 
-            cursor.execute(search_query, (string, string))
+            cursor.execute(search_query, (string, string, string))
             users = cursor.fetchall()
             cursor.close()
     return render_template('search.html', users=users)
-
 
 @myapp.route('/login', methods=['GET', 'POST']) # Σελίδα Login Χρηστών
 def login():
@@ -634,13 +633,18 @@ def recommended_friends():
         user_id = session['user_id']
     cursor = conn.cursor()
     query = """
-            
-
+            SELECT u."user-id", u."first_name", u.last_name
+            FROM FRIENDS f1, FRIENDS f2, USERS u
+            WHERE f1."user-id1" = %s AND f1."user-id2" = f2."user-id1" AND f2."user-id2" = u."user-id"
+            EXCEPT
+            SELECT u."user-id", u."first_name", u.last_name 
+            FROM USERS u, FRIENDS f3
+            WHERE f3."user-id2" = u."user-id" AND f3."user-id1" = %s OR u."user-id" = %s
             """
-    
-    cursor.execute(query, (user_id, user_id, user_id))
-    fetched_users  = cursor.fetchall()
-    return render_template('recommended_users.html', users = fetched_users)
+    cursor.execute(query, (user_id,user_id,user_id,))
+    friendOfFriend = cursor.fetchall()
+    cursor.close()
+    return render_template('recommended_users.html', users = friendOfFriend, userid = user_id)
 
 if __name__ == '__main__':
     myapp.run(debug=True)
