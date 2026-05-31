@@ -6,7 +6,7 @@
     {% if curruser != puser[0] %}
         <form method = "POST">
             <p>Type your comment here: </p>
-            <input type="text" name="text" style="width: 400px; padding-bottom: 20px;" placeholder="Type here...">
+            <input type="text" name="text" style="width: 400px; padding-bottom: 20px;" placeholder="Type here..." required>
             <button type = "upload">Post Comment</button>
         </form>
     {% endif %}

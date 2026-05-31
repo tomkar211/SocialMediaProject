@@ -4,7 +4,7 @@
 
     <h2>Search for Photos</h2>
     {% if status == 'search' %}
-        <form method="POST">
+        <form method="GET" action="{{ url_for('search_photos') }}">
             <input name="psrch" placeholder="Search tags related to want you want to see" required>
             <button type="submit">Search</button>
         </form>

@@ -424,7 +424,7 @@ def create_album():
         return render_template('success_album.html')
     return render_template('create_album.html')
 
-@myapp.route('/search_photos', methods=['GET', 'POST'])
+@myapp.route('/search_photos', methods=['GET'])
 @myapp.route('/search_photos/<tag>/<stat>', methods=['GET'])
 def search_photos(tag = None, stat = 'search'):
     photos_b64 = []
@@ -433,9 +433,9 @@ def search_photos(tag = None, stat = 'search'):
     else:
         user_id = None
 
-    if request.method == 'POST':
-        tag = request.form.get('psrch')
-    if tag:
+
+    search_tag = request.args.get('psrch') or tag
+    if search_tag:
         cursor = conn.cursor()
         query = """
                 SELECT p."photo-id", p.caption, p.data
@@ -444,10 +444,10 @@ def search_photos(tag = None, stat = 'search'):
                     AND p."photo-id" = t."photo-id"
                 """
         try:
-            string = tag.split()
+            string = search_tag.split()
             photo_binary = []
-            for str in string:
-                cursor.execute(query,(str,))
+            for word in string:
+                cursor.execute(query,(word,))
                 photo_binary.append(cursor.fetchall())
 
             query = """
@@ -511,8 +511,23 @@ def likes(album_id = -1, albumIdUser = -1, photoId = -1, userId = -1):
     query = """
             INSERT INTO LIKES ("user-id", "photo-id") VALUES(%s, %s)     
             """
+    check_like = """
+                SELECT 1
+                FROM LIKES
+                WHERE "user-id" = %s AND "photo-id" = %s
+                """
+    cursor.execute(check_like,(userId, photoId))
+    liked = cursor.fetchone()
     try:
-        cursor.execute(query, (userId, photoId,))
+        if liked:
+            delete_query = """
+                            DELETE FROM LIKES
+                            WHERE "user-id" = %s AND "photo-id" = %s
+                            """
+            cursor.execute(delete_query, (userId, photoId,))
+        else:
+            cursor.execute(query, (userId, photoId,))
+            
         conn.commit()
     except:
         conn.rollback()
@@ -558,9 +573,15 @@ def comments(photoId, curruser):
         return redirect(url_for('comments', photoId = photoId, curruser = curruser))
     else:
         query = """
-                SELECT u."first_name", u.last_name, c."text", c."post-date"
-                FROM "COMMENTS" c, USERS u
-                WHERE u."user-id" = c."user-id" AND c."photo-id" = %s
+                SELECT 
+                COALESCE(u."first_name", 'Guest') AS first_name, 
+                COALESCE(u.last_name, 'User') AS last_name, 
+                c."text", 
+                c."post-date"
+                FROM "COMMENTS" c
+                LEFT JOIN USERS u ON c."user-id" = u."user-id"
+                WHERE c."photo-id" = %s
+                ORDER BY c."post-date" DESC
                 """
         cursor.execute(query, (photoId,))
         comm = cursor.fetchall()
@@ -576,6 +597,50 @@ def comments(photoId, curruser):
         cursor.close()
         return render_template('comments.html', comments = comm, curruser = user_id, puser = photouser[0])
     
+@myapp.route('/search_comments', methods=['GET', 'POST'])
+def search_comments():
+    comments_fetched = []
+    if request.method == 'POST':
+
+        search = request.form.get('csrch')
+        if search : 
+            cursor = conn.cursor()
+            query = """
+                SELECT 
+                COALESCE(u."first_name", 'Guest') AS first_name, 
+                COALESCE(u.last_name, 'User') AS last_name, 
+                COUNT(c."text") AS matches
+                FROM "COMMENTS" c
+                LEFT JOIN USERS u ON c."user-id" = u."user-id"  
+                WHERE c."text"  = %s
+                GROUP BY u."user-id", u.first_name, u.last_name
+                ORDER BY matches DESC
+                    """
+            try:
+                cursor.execute(query,(search,))
+
+            except Exception as e:
+                cursor.close()
+                return str(e)
+            
+            comments_fetched = cursor.fetchall()
+            
+    return render_template('search_comments.html', comments = comments_fetched)
+
+
+@myapp.route('/recommended_friends')
+def recommended_friends():
+    if 'user_id' in session:
+        user_id = session['user_id']
+    cursor = conn.cursor()
+    query = """
+            
+
+            """
+    
+    cursor.execute(query, (user_id, user_id, user_id))
+    fetched_users  = cursor.fetchall()
+    return render_template('recommended_users.html', users = fetched_users)
 
 if __name__ == '__main__':
     myapp.run(debug=True)

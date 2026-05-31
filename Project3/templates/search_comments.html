@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <h2>Search for Comments</h2>
+
+    <form method="POST">
+        <input name="csrch" placeholder="Search any comments" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+
+    {% if comments %}
+        <h3>Results:</h3>
+            <ul>
+                {% for comment in comments %}
+                    <li class = "comment">
+                        <strong>{{ comment[0] }} {{ comment[1] }}</strong>
+                        <br>
+                        <div>Matched Comments: {{comment[2] }}</div>
+                    </li>
+                {% endfor %}
+                </ul>
+    {% elif request.method == 'POST' %}
+            <li>No comments found.</li>
+        {% endif %}
+        </ul>
+{%endblock%}
