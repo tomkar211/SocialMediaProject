@@ -7,8 +7,8 @@ DROP TABLE IF EXISTS ALBUMS CASCADE;
 DROP TABLE IF EXISTS TAGS CASCADE;
 DROP TABLE IF EXISTS USERS CASCADE;
 
-
-CREATE TABLE USERS(
+-- Πίνακας με χρήστες.
+CREATE TABLE USERS(	
   "user-id" SERIAL,
   "first_name" VARCHAR(50) NOT NULL,
   last_name VARCHAR(50) NOT NULL,
@@ -17,9 +17,11 @@ CREATE TABLE USERS(
   town VARCHAR(50),
   gender VARCHAR(6) CHECK (gender IN ('MALE', 'FEMALE', 'OTHER')),
   "password" VARCHAR(20) NOT NULL,
+  activity INTEGER DEFAULT 0, -- Προσθήκη του activity attribute για το leaderboard.
   PRIMARY KEY("user-id")
 );
 
+-- Πίνακας των album.
 CREATE TABLE ALBUMS(
   "album-id" SERIAL,
   "name" VARCHAR(20) NOT NULL,
@@ -29,6 +31,7 @@ CREATE TABLE ALBUMS(
   FOREIGN KEY("user-id") REFERENCES USERS("user-id") ON DELETE CASCADE
 );
 
+-- Πίνακας των φωτογραφιών.
 CREATE TABLE PHOTOS(
   "photo-id" SERIAL,
   caption TEXT,
@@ -38,11 +41,13 @@ CREATE TABLE PHOTOS(
   FOREIGN KEY ("album-id") REFERENCES ALBUMS("album-id") ON DELETE CASCADE
 );
 
+-- Πίνακας των tag.
 CREATE TABLE TAGS(
-  "name" VARCHAR(20) NOT NULL,
+  "name" VARCHAR(20) UNIQUE NOT NULL,
   PRIMARY KEY("name")
 );
 
+-- Πίνακας των σχολίων.
 CREATE TABLE "COMMENTS"(
   "comment-id" SERIAL,
   "text" TEXT NOT NULL,
@@ -54,13 +59,14 @@ CREATE TABLE "COMMENTS"(
   FOREIGN KEY("photo-id") REFERENCES PHOTOS("photo-id") ON DELETE CASCADE
 );
 
-
+-- Πίνακας συσχέτισης μια φωτογραφίας με ένα tag.
 CREATE TABLE PHOTO_TAGS(
   "photo-id" INTEGER REFERENCES PHOTOS("photo-id") ON DELETE CASCADE,
   "name" VARCHAR(20) REFERENCES TAGS("name") ON DELETE CASCADE,
   PRIMARY KEY("photo-id", "name")
 );
 
+-- Πίνακας συσχέτισης δύο διαφορετικών χρηστών για τη λειτουργία φίλων.
 CREATE TABLE FRIENDS (
 	"user-id1" INTEGER REFERENCES USERS("user-id") ON DELETE CASCADE,
 	"user-id2" INTEGER REFERENCES USERS("user-id") ON DELETE CASCADE,
@@ -68,6 +74,7 @@ CREATE TABLE FRIENDS (
 	CHECK ("user-id1" != "user-id2")
 );
 
+-- Πίνακας συσχέτισης φωτογραφιών με έναν χρήστη για τη λειτουργία των like.
 CREATE TABLE LIKES (
 	"user-id" INTEGER NOT NULL ,
 	"photo-id" INTEGER NOT NULL ,
@@ -79,7 +86,7 @@ CREATE TABLE LIKES (
 
 
 -- TRIGGERS
-
+-- Trigger που απαγορεύει το σχόλιο χρήστη σε δική του φωτογραφία. 
 CREATE OR REPLACE FUNCTION check_self_comment() RETURNS TRIGGER AS $$
 BEGIN
 
@@ -99,23 +106,60 @@ CREATE TRIGGER check_self_comment_trigger
 BEFORE INSERT ON "COMMENTS"
 FOR EACH ROW EXECUTE FUNCTION check_self_comment();
 
--- CREATE OR REPLACE FUNCTION dislike_fun() RETURNS TRIGGER AS $$
--- BEGIN
---   IF EXISTS (
---     SELECT 1 FROM likes 
---     WHERE "photo-id" = NEW."photo-id" AND "user-id" = NEW."user-id"
---   ) THEN
---     DELETE FROM likes
---     WHERE "photo-id" = NEW."photo-id" AND "user-id" = NEW."user-id";
---     RETURN NULL;
---   ELSE
---     RETURN NEW;
---   END IF;
--- END;
--- $$ LANGUAGE plpgsql;
 
--- CREATE TRIGGER dislike BEFORE INSERT ON LIKES
--- FOR EACH ROW
--- EXECUTE FUNCTION dislike_fun();
 
-	
+-- Trigger που αυξάνει το acitivity ενός χρήστη για κάθε comment. 
+CREATE OR REPLACE FUNCTION activity_tracking() RETURNS TRIGGER AS $$
+BEGIN
+
+	UPDATE USERS
+	SET activity = activity + 1
+	WHERE "user-id" = NEW."user-id";
+	RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+
+-- Trigger που αυξάνει το acitivity ενός χρήστη για κάθε φωτογραφία. 
+CREATE OR REPLACE FUNCTION album_activity() RETURNS TRIGGER AS $$
+BEGIN
+	UPDATE USERS
+	SET activity = activity + 1 
+	WHERE "user-id" = (
+		SELECT "user-id"
+		FROM ALBUMS
+		WHERE "album-id" = NEW."album-id"
+
+	);
+	RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Trigger που μειώνει το acitivity ενός χρήστη για κάθε φωτογραφία που διαγράφει. 
+CREATE OR REPLACE FUNCTION photo_delete_activity() RETURNS TRIGGER AS $$
+BEGIN
+	UPDATE USERS
+	SET activity = activity - 1 
+	WHERE "user-id" = (
+		SELECT "user-id"
+		FROM ALBUMS
+		WHERE "album-id" = OLD."album-id"
+
+	);
+	RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;
+
+
+CREATE TRIGGER photo_delete 
+AFTER DELETE ON PHOTOS
+FOR EACH ROW EXECUTE FUNCTION photo_delete_activity();
+
+
+CREATE TRIGGER comment_activity 
+AFTER INSERT ON "COMMENTS"
+FOR EACH ROW EXECUTE FUNCTION activity_tracking();
+
+CREATE TRIGGER photo_activity 
+AFTER INSERT ON PHOTOS
+FOR EACH ROW EXECUTE FUNCTION album_activity();

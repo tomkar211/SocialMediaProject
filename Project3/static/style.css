@@ -167,10 +167,10 @@ nav {
 
 .post-footer {
   display: flex;
-  justify-content: space-between; /* Pushes the trash bin to the far right */
+  justify-content: space-between;
   align-items: center;
-  width: 100%;                     /* Ensures it spans the full width of the card */
-  margin-bottom: 8px;              /* Spacing before the title text */
+  width: 100%;                    
+  margin-bottom: 8px;            
 }
 
 .post-interaction{
