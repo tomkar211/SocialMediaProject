@@ -1,3 +1,4 @@
+/* Το background της ιστοσελίδας */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #f0f2f5;
@@ -5,6 +6,8 @@ body {
     margin: 40px;
 }
 
+
+/* Navigation bar */
 nav {
     background: #fff;
     padding: 1rem;
@@ -13,37 +16,24 @@ nav {
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
+/* Παραμονη των links μπλε όταν πατιούνται */
 .a-link{
     color: #0000ff;
 }
+
+/* "Καρτέλες" φωτογραφιών */
 .photo-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 20px;
     padding: 20px;
 }
-
 .photo-card {
     background: white;
     padding: 10px;
     border-radius: 8px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
-
-.button-group {
-  display: flex;
-  align-items: center;
-  gap: 5px;           
-}
-
-.caption {
-  margin-top: 0;
-}
-
-.numlikes {
-  transform: translateY(-1px);
-}
-
 .display-img {
     width: 100%;
     height: 200px;
@@ -51,6 +41,7 @@ nav {
     border-radius: 4px;
 }
 
+/* Μορφοποίηση του Homepage */
 .link-button {
   display: inline-block; 
   text-decoration: none; 
@@ -64,16 +55,13 @@ nav {
   transition: all 0.3s ease;
   box-shadow: 0 4px 6px rgba(113, 113, 113, 0.2);
 }
-
 .link-button:hover {
   background-color: #35a6d6;
 }
-
 .link-button:active {
   transform: translateY(0);
   box-shadow: 0 2px 4px rgba(46, 172, 204, 0.2);
 }
-
 .logout {
   display: inline-block; 
   text-decoration: none; 
@@ -87,16 +75,26 @@ nav {
   transition: all 0.3s ease;
   box-shadow: 0 4px 6px rgba(113, 113, 113, 0.2);
 }
-
 .logout:hover {
   background-color: #ff0000;
 }
-
 .logout:active {
   transform: translateY(0);
   box-shadow: 0 2px 4px rgba(204, 46, 46, 0.2);
 }
 
+/* Μορφοποίηση των Post */
+.button-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;           
+}
+.caption {
+  margin-top: 0;
+}
+.numlikes {
+  transform: translateY(-1px);
+}
 .like-button {
   background: none;
   border: none;
@@ -107,7 +105,6 @@ nav {
   align-items: center;
   justify-content: center;
 }
-
 .like-icon {
   width: 25px;
   height: 25px;
@@ -115,32 +112,26 @@ nav {
   stroke: #65676b;        
   stroke-width: 2;
 }
-
 .like-button:hover {
   transform: scale(1.1);
   stroke: #8e8e8e;
 }
-
 .like-button.liked {
   color: #e0245e;
   background-color: #fce8f0;
 }
-
 .like-button.liked .like-icon {
   fill: #e0245e;
   stroke: #e0245e;
 }
-
 .liked_by{
   color: black;
   font-weight: bold;
   text-decoration: none;
 }
-
 .liked_by:visited{
   color:black;
 }
-
 .comment-button{
   background: none;
   border: none;
@@ -151,7 +142,6 @@ nav {
   align-items: center;
   justify-content: center;
 }
-
 .comment-icon {
   width: 25px;
   height: 25px;
@@ -159,12 +149,10 @@ nav {
   stroke: #65676b;        
   stroke-width: 2;
 }
-
 .comment-button:hover {
   transform: scale(1.1);
   stroke: #8e8e8e;
 }
-
 .post-footer {
   display: flex;
   justify-content: space-between;
@@ -172,20 +160,17 @@ nav {
   width: 100%;                    
   margin-bottom: 8px;            
 }
-
 .post-interaction{
   display: flex;
   align-items: center;
   gap: 8px;
 }
-
 .trash-icon {
   width: 25px;
   height: 25px;
   fill: #555555;
   transition: fill 0.2s ease; 
 }
-
 .delete-button{
   background: transparent;
   border: none;
@@ -195,7 +180,6 @@ nav {
   padding: 0;
   margin-left: 70px;
 }
-
 .delete-button:hover .trash-icon {
   fill: #ff4d4d;
 }

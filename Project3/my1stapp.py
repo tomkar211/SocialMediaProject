@@ -28,21 +28,17 @@ def home():
     conn.rollback()
     return render_template('home.html')
 
-
-@myapp.route('/register', methods=['GET', 'POST']) # Εγγραφή Χρηστών
+# Εγγραφή Χρηστών
+@myapp.route('/register', methods=['GET', 'POST'])
 def register():
 
     if request.method == 'POST':  # Στοιχεία που απαιτούνται για την εγγραφή του χρήστη. 
-        f_name = request.form.get('first_name')
-
         f_name = request.form.get('first_name')
         l_name = request.form.get('last_name')
         email = request.form.get('email')
         dob    = request.form.get('dob')   
         town   = request.form.get('town')
         gender = request.form.get('gender')
-        pwd    = request.form.get('password')
-
         pwd = request.form.get('password')
 
         cursor = conn.cursor()
@@ -54,16 +50,11 @@ def register():
 
         try:
             data_tuple = (f_name, l_name, email, dob, town, gender, pwd)
-            
-            cursor.execute(insert_query, data_tuple)
-            
+            cursor.execute(insert_query, data_tuple)  
             conn.commit()
-
             session['user_name'] = f_name
-            
             cursor.close()
             return redirect(url_for('welcome'))
-        
         except:
             conn.rollback()
             if cursor:
@@ -72,12 +63,13 @@ def register():
 
     return render_template('register.html')
 
-
-@myapp.route('/welcome')  # Σελίδα μετά την επιτυχή εγγραφή του χρήστη. 
+# Σελίδα μετά την επιτυχή εγγραφή του χρήστη. 
+@myapp.route('/welcome')
 def welcome():
     user_name = session.get('user_name', 'Guest')
     return render_template('welcome.html', name=user_name)
 
+# Αναζήτηση Χρήστη για Προσθήκη Φίλου
 @myapp.route('/search', methods=['GET', 'POST'])
 def search():
     users = []
@@ -98,7 +90,8 @@ def search():
             cursor.close()
     return render_template('search.html', users=users)
 
-@myapp.route('/login', methods=['GET', 'POST']) # Σελίδα Login Χρηστών
+# Σύνδεση σε Λογαριασμό
+@myapp.route('/login', methods=['GET', 'POST'])
 def login():
 
     if request.method == 'POST':
@@ -128,7 +121,8 @@ def login():
     
     return render_template('login.html')
 
-@myapp.route('/profile') # Το Dashboard του χρήστη. Η βασική σελίδα του Κ29Photo
+# Το Dashboard του χρήστη. Η βασική σελίδα του Κ29Photo
+@myapp.route('/profile')
 def profile():
 
     if 'user_id' not in session:
@@ -153,7 +147,7 @@ def profile():
     
     return "User not found."
 
-
+# (Λειτουργία) Προσθήκη Φίλου
 @myapp.route('/add-friend/<int:friend_id>')
 def add_friend(friend_id):
         if 'user_id' not in session:
@@ -174,6 +168,7 @@ def add_friend(friend_id):
         cursor.close()
         return redirect(url_for('profile'))
 
+# Προβολή Φίλων
 @myapp.route('/friends')
 def friends():
     if 'user_id' not in session:
@@ -198,12 +193,14 @@ def friends():
     except:
         conn.rollback()
         return "Uh Oh something went wrong :("
-    
+
+# (Λειτουργία) Αποσύνδεση από Λογαριασμό
 @myapp.route('/logout')
 def logout():
     session.clear()
     return redirect(url_for('home'))
 
+# Προβολή Φωτογραφιών από Άλμπουμ
 @myapp.route('/album/<int:album_id>/<int:albumIdUser>')
 def photos(album_id, albumIdUser):
     if 'user_id' in session:
@@ -243,6 +240,7 @@ def photos(album_id, albumIdUser):
     cursor.close()
     return render_template('photos.html', photos=photos_b64, user_id = user_id, album_user_id = albumIdUser, albumId = album_id, userId = user_id)
 
+# Προβολή Άλμπουμ
 @myapp.route('/albums')
 def albums():
     cursor = conn.cursor()
@@ -256,6 +254,7 @@ def albums():
     cursor.close()
     return render_template('albums.html', albums = albums_fetched)
 
+# Προβολή Άλμπουμ του Χρήστη
 @myapp.route('/my_albums', methods=['GET', 'POST'])
 def my_albums():
 
@@ -275,6 +274,7 @@ def my_albums():
     cursor.close()
     return render_template('my_albums.html', albums = albums_fetched)
 
+# (Λειτουργία) Διαγραφή Άλμπουμ
 @myapp.route('/delete_album/<int:album_id>', methods = ['POST'])
 def delete_album(album_id):
     if 'user_id' not in session:
@@ -298,6 +298,7 @@ def delete_album(album_id):
     cursor.close()
     return redirect(url_for('my_albums'))
 
+# (Λειτουργία) Διαγραφή Φωτογραφίας
 @myapp.route('/delete_photo/<int:photo_id>/<int:albumId>/<int:idUser>', methods = ['POST'])
 def delete_photo(photo_id, albumId, idUser):
     if 'user_id' not in session:
@@ -318,6 +319,7 @@ def delete_photo(photo_id, albumId, idUser):
     cursor.close()
     return redirect(url_for('photos', album_id = albumId, albumIdUser = idUser))
 
+# Προβολή Δραστηριότητας
 @myapp.route('/leaderboard')
 def leaderboard():
     cursor = conn.cursor()
@@ -337,6 +339,7 @@ def leaderboard():
         return "Uh Oh something went wrong :("
     return render_template('leaderboard.html', users = leaderboard_users)
 
+# (Λειτουργία) Ανέβασμα Φωτογραφίας
 @myapp.route('/upload', methods=['GET', 'POST'])
 def upload():
     if 'user_id' not in session:
@@ -400,6 +403,7 @@ def upload():
     cursor.close()
     return render_template('upload.html', albums = user_albums)
 
+# (Λειτουργία) Δημιουργία Άλμπουμ
 @myapp.route('/create_album', methods=['GET', 'POST'])
 def create_album():
     if 'user_id' not in session:
@@ -420,6 +424,7 @@ def create_album():
         return render_template('success_album.html')
     return render_template('create_album.html')
 
+# Αναζήτηση Φωτογραφίων με Βάση την Ετικέτα
 @myapp.route('/search_photos', methods=['GET'])
 @myapp.route('/search_photos/<tag>/<stat>', methods=['GET'])
 def search_photos(tag = None, stat = 'search'):
@@ -474,6 +479,7 @@ def search_photos(tag = None, stat = 'search'):
 
     return render_template('search_photos.html', photos=photos_b64, status = stat, user_id = user_id, album_user_id = -1, albumId = -1, userId = user_id)
 
+# Προβολή Ετικετών
 @myapp.route('/tags')
 def tags():
     query = """
@@ -485,7 +491,8 @@ def tags():
     cursor.execute(query)
     tags_fetched = cursor.fetchall()
     return render_template('tags.html', tags = tags_fetched)
-        
+
+# Προβολή Διάσημων Ετικετών
 @myapp.route('/pop_tag')
 def pop_tag():
     query = """
@@ -501,6 +508,7 @@ def pop_tag():
     tags_fetched = cursor.fetchall()
     return render_template('tags.html', tags = tags_fetched)
 
+# (Λειτουργία) Likes
 @myapp.route('/likes/<album_id>/<albumIdUser>/<photoId>/<userId>', methods=['POST'])
 def likes(album_id = -1, albumIdUser = -1, photoId = -1, userId = -1):
     cursor = conn.cursor()
@@ -532,6 +540,7 @@ def likes(album_id = -1, albumIdUser = -1, photoId = -1, userId = -1):
         cursor.close()
     return redirect(request.referrer)
 
+# (Λειτουργία) Προβολή Χρηστών που έκαναν Like σε Φωτογραφία
 @myapp.route('/liked_by/<photoId>', methods=['GET'])
 def liked_by(photoId):
     cursor = conn.cursor()
@@ -546,6 +555,7 @@ def liked_by(photoId):
     cursor.close()
     return render_template('liked_by.html', names = liked)
 
+# Προσθήκη Comment
 @myapp.route('/comments/<photoId>/<curruser>', methods=['GET', 'POST'])
 def comments(photoId, curruser):
     if 'user_id' in session:
@@ -592,7 +602,8 @@ def comments(photoId, curruser):
         photouser = cursor.fetchall()
         cursor.close()
         return render_template('comments.html', comments = comm, curruser = user_id, puser = photouser[0])
-    
+
+# (Λειτουργία) Αναζήτηση Comment  
 @myapp.route('/search_comments', methods=['GET', 'POST'])
 def search_comments():
     comments_fetched = []
@@ -623,6 +634,7 @@ def search_comments():
             
     return render_template('search_comments.html', comments = comments_fetched)
 
+# Προτεινόμενοι Φίλοι
 @myapp.route('/recommended_friends')
 def recommended_friends():
     if 'user_id' in session:
@@ -642,6 +654,7 @@ def recommended_friends():
     cursor.close()
     return render_template('recommended_users.html', users = friendOfFriend, userid = user_id)
 
+# Προβολή Παρόμοιων Φωτογραφιών με βάση τις Ετικέτες
 @myapp.route('/you_may_also_like')
 def you_may_also_like():
     if 'user_id' in session:
