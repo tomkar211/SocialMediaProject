@@ -1,3 +1,4 @@
+-- Μερικά inserts για να αναδεικνύονται μερικές λειτουργίες της εφαρμογής. 
 INSERT INTO USERS ("first_name", last_name, email, "date-of-birth", town,gender, "password")
 VALUES
 ('John', 'Smith', 'john.smith@example.com', '1995-03-14', 'Athens', 'MALE', 'Pass1234'),
@@ -21,7 +22,7 @@ INSERT INTO ALBUMS ("name", "date", "user-id")
 VALUES 
 ('Summer 2025', '2025-06-19', 15),
 ('John''s Album', '2024-01-15', 1),
-("Michael's Photos", '2025-07-23', 3);
+('Michael''s Photos', '2025-07-23', 3);
 
 INSERT INTO FRIENDS ("user-id1", "user-id2") 
 VALUES 

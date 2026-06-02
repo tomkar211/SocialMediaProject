@@ -30,10 +30,9 @@ fi
 
 psql -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" -f db.sql
 
-psql -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" -f inserts.sql
+psql -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" -f insert_data.sql
 
 echo ">>> Database setup complete."
-
 echo ">>> Data has been inserted into the database."
 
 echo "Starting application on http://127.0.0.1:5000"

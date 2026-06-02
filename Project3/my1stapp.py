@@ -32,7 +32,7 @@ def home():
 @myapp.route('/register', methods=['GET', 'POST']) # Εγγραφή Χρηστών
 def register():
 
-    if request.method == 'POST':  # Στοιχεία που απαιρούνται για την εγγραφή του χρήστη. 
+    if request.method == 'POST':  # Στοιχεία που απαιτούνται για την εγγραφή του χρήστη. 
         f_name = request.form.get('first_name')
 
         f_name = request.form.get('first_name')
@@ -322,6 +322,7 @@ def delete_photo(photo_id, albumId, idUser):
 def leaderboard():
     cursor = conn.cursor()
     try:
+        # Βρίσκουμε τους πρώτους 10 χρήστετς με υψηλότερο activity score.
         query = """
                 SELECT "first_name", "last_name", activity
                 FROM USERS
@@ -566,6 +567,7 @@ def comments(photoId, curruser):
         cursor.close()
         return redirect(url_for('comments', photoId = photoId, curruser = curruser))
     else:
+        # Χρήση του COALESCE στην περίπτωση που κάνει comment ένας guest και δεν έχει id,first_name και last_name. 
         query = """
                 SELECT 
                 COALESCE(u."first_name", 'Guest') AS first_name, 
