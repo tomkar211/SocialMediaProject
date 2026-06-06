@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 set -e
 
 APP_FILE="my1stapp.py"
