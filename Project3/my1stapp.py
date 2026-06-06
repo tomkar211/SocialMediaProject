@@ -55,13 +55,13 @@ def register():
             session['user_name'] = f_name
             cursor.close()
             return redirect(url_for('welcome'))
-        except:
+        except: # Σε κάθε αποτυχημένη προσπάθεια εισαγωγής κάνουμε rollback το query για να μην έχουμε πρόβλημα με transactions που βρίσκονται σε κατάσταση σφάλματος. 
             conn.rollback()
             if cursor:
                 cursor.close()
             return "Error: There seems to be an account with this email already in use :("
 
-    return render_template('register.html')
+    return render_template('register.html') # Επιστροφής αντίστοιχης σελίδας html.
 
 # Σελίδα μετά την επιτυχή εγγραφή του χρήστη. 
 @myapp.route('/welcome')
@@ -75,7 +75,7 @@ def search():
     users = []
     if request.method == 'POST':
 
-        search = request.form.get('fsrch')
+        search = request.form.get('fsrch') # Χρήση του request.form.get για την εξαγωγή του input του χρήστη από την σελίδα html.
         if search : 
             cursor = conn.cursor()
             search_query = """
@@ -125,8 +125,8 @@ def login():
 @myapp.route('/profile')
 def profile():
 
-    if 'user_id' not in session:
-        return render_template('login.html')
+    if 'user_id' not in session: # Ελέγχουμε αν το request για τη συγκεκριμένη σελίδα έρχεται από συνδεδεμένο χρήστη. 
+        return render_template('login.html') # Αν δεν είναι συνδεδεμένος, απορρίπτουμε το αίτημα. 
     
     user_id = session['user_id']
     cursor = conn.cursor()
@@ -234,7 +234,7 @@ def photos(album_id, albumIdUser):
         cursor.execute(has_liked,(photo[0],user_id))
         temp = cursor.fetchone()
         liked = temp[0]
-        b64_img = base64.b64encode(photo[2]).decode('utf-8')
+        b64_img = base64.b64encode(photo[2]).decode('utf-8') # Συναρτήσεις που χρειάζονται για τη μετατροπή από binary σε εικόνα.
         photos_b64.append((photo[0], photo[1], b64_img, like, liked))
     
     cursor.close()
@@ -364,6 +364,7 @@ def upload():
                 VALUES(%s, %s, %s)
                 RETURNING "photo-id";
                 """
+        # Για κάθε tag που επιλέγει ο χρήστης, προσπαθούμε να το προσθέσουμε στον πίνακα, αν υπάρχει ήδη, δεν συνεχίζουμε. 
         tag_ins = """
                 INSERT INTO TAGS("name")
                 VALUES(%s)
@@ -515,6 +516,7 @@ def likes(album_id = -1, albumIdUser = -1, photoId = -1, userId = -1):
     query = """
             INSERT INTO LIKES ("user-id", "photo-id") VALUES(%s, %s)     
             """
+    # Έλεγχος αν υπάρχει like.
     check_like = """
                 SELECT 1
                 FROM LIKES
@@ -523,7 +525,7 @@ def likes(album_id = -1, albumIdUser = -1, photoId = -1, userId = -1):
     cursor.execute(check_like,(userId, photoId))
     liked = cursor.fetchone()
     try:
-        if liked:
+        if liked: # Αν υπάρχει like τότε το πάτημα του κουμπίου αντιστοιχεί σε unlike.
             delete_query = """
                             DELETE FROM LIKES
                             WHERE "user-id" = %s AND "photo-id" = %s
@@ -535,7 +537,7 @@ def likes(album_id = -1, albumIdUser = -1, photoId = -1, userId = -1):
         conn.commit()
     except:
         conn.rollback()
-        return 'BOOM!'
+        return 'Uh Oh something went wrong :('
     finally:
         cursor.close()
     return redirect(request.referrer)
